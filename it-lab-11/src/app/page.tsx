@@ -431,7 +431,7 @@ export default function HomePage() {
             className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"
           >
             {[
-              { label: "O'quv Darslari", value: 36, suffix: ' ta', desc: 'Real kod & nazariya', icon: BookOpen, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100 dark:bg-blue-500/10' },
+              { label: "O'quv Darslari", value: 39, suffix: ' ta', desc: 'Real kod & nazariya', icon: BookOpen, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100 dark:bg-blue-500/10' },
               { label: 'Katta Modul', value: 4, suffix: ' bosqich', desc: 'SDLC, DevOps, Cloud, Startap', icon: Layers, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-100 dark:bg-purple-500/10' },
               { label: 'Yakuniy Loyihalar', value: 4, suffix: ' ta MVP', desc: 'Portfolio, Docker, Cloud, Startap', icon: FolderGit2, color: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-100 dark:bg-cyan-500/10' },
               { label: 'Interaktiv Testlar', value: 100, suffix: '+ savol', desc: 'Tezkor ball va tekshiruv', icon: ClipboardCheck, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-100 dark:bg-emerald-500/10' },
@@ -650,7 +650,7 @@ export default function HomePage() {
               href="/darslar"
               className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Barcha 36 ta darsni ko&apos;rish
+              Barcha 39 ta darsni ko&apos;rish
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Reveal>

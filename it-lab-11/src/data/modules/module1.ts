@@ -88,10 +88,10 @@ SDLC odatda 6 ta asosiy bosqichdan iborat:
             id: "m1l1-q3",
             question: "SDLC metodologiyasi dasturiy ta'minot loyihalariga nima uchun joriy qilinadi?",
             options: [
-              "Kodni faqat bir dasturchi yozishini ta'minlash va boshqarish uchun",
-              "Dasturni internetga tezroq va hech qanday rejasiz yuklash uchun",
-              "Loyihada faqat dizaynerlar mas'uliyatini oshirib borish uchun",
-              "Loyihani sifatli, o'z vaqtida va belgilangan byudjetda yakunlash uchun"
+              "Kodni faqat bir dasturchi yozishini ta'minlash va boshqarish maqsadida",
+              "Dasturni internetga tezroq va hech qanday rejasiz yuklab berish maqsadida",
+              "Loyihada faqatgina dizaynerlar mas'uliyatini oshirib borish maqsadida",
+              "Loyihani sifatli, o'z vaqtida va belgilangan byudjetda yakunlash maqsadida"
             ],
             correctAnswer: 3,
             explanation: "SDLC loyiha xatolarini minimallashtiradi, byudjetni tejaydi va jamoa faoliyatini tartibga soladi."
@@ -172,9 +172,9 @@ git log --oneline`,
             question: "Git va GitHub tizimlari o'rtasidagi tub printsipial farq nimada?",
             options: [
               "Git — lokal versiya nazoratchisi, GitHub esa repozitoriylarni saqlovchi bulutli platformadir",
-              "Git faqat veb-saytda ishlaydi, GitHub esa faqat shaxsiy kompyuter xotirasida ishlaydi",
-              "Git pullik tijoriy xizmat bo'lib, GitHub uning ochiq kodli bepul dasturiy analogidir",
-              "Git faqat Linux operatsion tizimida, GitHub esa faqat Windows muhitida qo'llaniladi"
+              "Git faqat veb-saytda ishlaydi, GitHub esa faqat shaxsiy kompyuter lokal xotirasida ishlaydi",
+              "Git pullik tijoriy xizmat bo'lib, GitHub uning ochiq kodli bepul dasturiy analogidir albatta",
+              "Git faqat Linux tizimida, GitHub esa faqat Windows operatsion tizimi muhitida qo'llaniladi"
             ],
             correctAnswer: 0,
             explanation: "Git — bu lokal versiya boshqaruvchi dastur, GitHub esa masofaviy repozitoriylar veb-portalidir."
@@ -247,9 +247,9 @@ git merge feature/dark-mode`,
             id: "m1l3-q3",
             question: "Git da Merge Conflict (birlashtirish to'qnashuvi) qanday vaziyatda yuzaga keladi?",
             options: [
-              "Loyiha hajmida belgilangan bepul fayl xotirasi to'lib qolganda",
-              "Serverga yuklanayotgan paytda internet aloqasi kutilmaganda uzilganda",
-              "Fayl nomida lotin alifbosidan tashqari maxsus belgilar ishlatilganda",
+              "Loyiha hajmida belgilangan bepul fayl xotirasi to'lib qolgan holatlarda",
+              "Serverga yuklanayotgan paytda internet aloqasi to'satdan uzilib qolganda",
+              "Fayl nomida lotin alifbosidan tashqari maxsus belgilar ishlatilgan paytda",
               "Ikkita tarmoqda ayni bir faylning bir xil qatorlari turlicha tahrirlanganda"
             ],
             correctAnswer: 3,
@@ -310,8 +310,8 @@ class EmailNotificationService {
             options: [
               "Barcha ma'lumotlar bazasi so'rovlarini bitta katta faylda birlashtirishni",
               "Har bir sinf yoki modul faqat bitta yagona vazifaga javobgar bo'lishini",
-              "Dasturning tezligini oshirish uchun barcha xavfsizlik tekshiruvlarini o'chirishni",
-              "Har bir dasturchi faqat o'zi yozgan kodini tushunadigan uslubda yozishini"
+              "Dastur tezligini oshirish maqsadida barcha xavfsizlik tekshiruvini o'chirishni",
+              "Har bir dasturchi faqat o'zi tushunadigan maxsus uslubda kod yozishini"
             ],
             correctAnswer: 1,
             explanation: "Single Responsibility Principle — har bir sinf faqat bitta o'zgarish sababiga ega bo'lishi shart."
@@ -333,7 +333,7 @@ class EmailNotificationService {
             question: "Dasturlashdagi mashhur DRY qoidasining to'g'ri kengaytmasi va ma'nosi qaysi?",
             options: [
               "Don't Repeat Yourself — bir xil mantiqiy kodni loyihada qayta-qayta takrorlamaslik",
-              "Do Repeat Yearly — har yili butun loyiha kodini noldan qayta yozib chiqish",
+              "Do Repeat Yearly — har yili butun loyiha kodini noldan boshlab qayta yozib chiqish",
               "Direct Route Yield — ma'lumotlar oqimini eng qisqa yo'l orqali serverga yo'naltirish",
               "Data Rapid Yield — operativ xotirada ma'lumotlarni zudlik bilan arxivlab saqlash"
             ],
@@ -394,10 +394,10 @@ console.log(db1 === db2); // true — ikkisi aynan bitta obyekt!`,
             id: "m1l5-q1",
             question: "Singleton dizayn andozasi (Design Pattern) nima maqsadda ishlatiladi?",
             options: [
-              "Dastur algoritmlarini parallel tarzda bir necha protsessorga taqsimlash uchun",
-              "Foydalanuvchilarning parollarini murakkab shifrlar yordamida himoyalash uchun",
-              "Serverdagi barcha ochiq fayllarni avtomatik tarzda arxivlab borish uchun",
-              "Loyiha doirasida ma'lum bir sinfdan faqat bitta yagona nusxa yaratilishini kafolatlash uchun"
+              "Dastur algoritmlarini bir necha protsessor o'rtasida parallel ravishda taqsimlash uchun",
+              "Foydalanuvchilarning maxfiy parollarini murakkab shifrlar yordamida himoyalash uchun",
+              "Serverdagi barcha ochiq fayllarni avtomatik tarzda muntazam ravishda arxivlash uchun",
+              "Sinfdan butun loyiha bo'yicha faqat bitta yagona nusxa yaratilishini kafolatlash uchun"
             ],
             correctAnswer: 3,
             explanation: "Singleton butun ilova bo'yicha bitta umumiy kirish nuqtasi (masalan, DB aloqasi) bo'lishini ta'minlaydi."
@@ -418,10 +418,10 @@ console.log(db1 === db2); // true — ikkisi aynan bitta obyekt!`,
             id: "m1l5-q3",
             question: "Factory (Fabrika) andozasi dastur arxitekturasida qachon eng ko'p qo'llaniladi?",
             options: [
-              "Dasturdagi barcha xatoliklarni matnli faylga yozib borish jarayonida",
-              "Veb-sahifaning ranglari va shriftlarini CSS orqali bezatish bosqichida",
-              "Obyektlarni yaratish mantiqi murakkab bo'lib, umumiy interfeys orqali hosil qilishda",
-              "Ma'lumotlar bazasidagi jadvallarni o'chirib qayta tiklash amaliyotida"
+              "Dasturdagi barcha xatoliklarni matnli maxsus jurnal fayliga yozib borish amaliyotida",
+              "Veb-sahifaning barcha ranglari va shriftlarini CSS stillari orqali bezash ishida",
+              "Obyektlar yaratish mantiqi murakkab bo'lib, umumiy interfeys orqali tuzish vaqtida",
+              "Ma'lumotlar bazasidagi jadvallarni butunlay o'chirib qaytadan tiklash amaliyotida"
             ],
             correctAnswer: 2,
             explanation: "Factory mijoz kodini aniq sinf konstruktorlariga qattiq bog'lanib qolishdan xalos etadi."
@@ -492,10 +492,10 @@ async function getStudentData() {
             id: "m1l6-q2",
             question: "Veb-server qaytaradigan 404 HTTP status kodi nimani anglatadi?",
             options: [
-              "Mijoz tomonidan yuborilgan so'rov to'liq va muvaffaqiyatli bajarildi",
-              "Server ichki xatoligi tufayli so'rovni vaqtincha bajara olmadi",
-              "Foydalanuvchi tizimga kirish uchun noto'g'ri login yoki parol kiritdi",
-              "Mijoz so'ragan veb-sahifa yoki resurs ko'rsatilgan manzilda topilmadi"
+              "Mijoz tomonidan yuborilgan so'rov to'liq va muvaffaqiyatli amalga oshirildi",
+              "Server ichki texnik xatoligi tufayli so'rovni vaqtincha bajara olmadi afsus",
+              "Foydalanuvchi tizimga kirish uchun noto'g'ri login yoki maxfiy parol kiritdi",
+              "Mijoz so'ragan veb-sahifa yoki resurs ko'rsatilgan server manzilida topilmadi"
             ],
             correctAnswer: 3,
             explanation: "404 Not Found — serverda so'ralgan manzil mavjud emasligini bildiradi."
@@ -548,10 +548,10 @@ Asosiy jamoaviy qoidalar:
             id: "m1l7-q1",
             question: "IT jamoalarida professional muloqot va hamkorlikning eng to'g'ri tamoyili qaysi?",
             options: [
-              "Muammo tug'ilganda hech kimga aytmasdan haftalab mustaqil kutib o'tirish",
+              "Muammo tug'ilganda hech kimga xabar bermasdan haftalab mustaqil kutib o'tirish uslubi",
               "Barcha muhim xabarlarni faqat kechasi shaxsiy telefon orqali qo'ng'iroq qilib aytish",
-              "Kontekst va muammoni to'liq tushuntirib, xushmuomala tarzda yozma bayon etish",
-              "Boshqa dasturchilar xatolarini jamoa chatida masxara qilib tanqid qilish"
+              "Kontekst va muammoni to'liq tushuntirib, xushmuomala tarzda yozma bayon etish uslubi",
+              "Boshqa dasturchilar xatolarini jamoa chatida ochiq masxara qilib tanqid qilish yo'li"
             ],
             correctAnswer: 2,
             explanation: "Kontekstni aniq bayon qilish vaqtni tejaydi va jamoada ishonchli muhit yaratadi."
@@ -562,8 +562,8 @@ Asosiy jamoaviy qoidalar:
             options: [
               "Dasturchi shaxsiyatiga emas, balki faqat kod sifati va yaxshilanishiga e'tibor qaratish",
               "Faqat shaxsiy did va qulaylikka asoslanib, hamkasbdan uslubni o'zgartirishni talab qilish",
-              "Har qanday xatolik uchraganda kodni darhol o'chirib tashlashni buyurish",
-              "Loyihadagi barcha kodlarni faqat bitta dasturchi yozishi shartligini ta'kidlash"
+              "Har qanday xatolik uchraganda kodni darhol o'chirib tashlashni qat'iy talab qilib turish",
+              "Loyihadagi barcha kodlarni faqat bitta dasturchi yozishi shartligini tinimsiz ta'kidlash"
             ],
             correctAnswer: 0,
             explanation: "Code Review — bu shaxsni emas, balki kod sifatini birgalikda oshirish madaniyatidir."
@@ -627,10 +627,10 @@ Asosiy vaqt boshqaruvi metodlari:
             id: "m1l8-q1",
             question: "Pomodoro vaqtni boshqarish texnikasining klassik qoidasi qanday vaqt taqsimotini taklif qiladi?",
             options: [
-              "50 daqiqa to'xtovsiz o'yin o'ynash va 10 daqiqa dars qilish",
-              "25 daqiqa to'liq diqqat bilan ishlash va 5 daqiqa qisqa tanaffus qilish",
-              "60 daqiqa chalg'imasdan ishlash va 60 daqiqa uxlash rejasi",
-              "Butun kun davomida hech qanday tanaffussiz kompyuterda ishlash"
+              "50 daqiqa to'xtovsiz kompyuter o'yinini o'ynash va 10 daqiqa dars qilish rejasi",
+              "25 daqiqa to'liq diqqat bilan ishlash va 5 daqiqa qisqa tanaffus qilish tartibi",
+              "60 daqiqa chalg'imasdan dars qilish va 60 daqiqa to'liq uxlash kundalik rejasi",
+              "Kun bo'yi hech qanday orom va tanaffussiz to'xtovsiz kompyuterda ishlash tartibi"
             ],
             correctAnswer: 1,
             explanation: "25 daqiqalik konsentratsiya va 5 daqiqalik qisqa dam olish miya toliqishini keskin kamaytiradi."
@@ -639,10 +639,10 @@ Asosiy vaqt boshqaruvi metodlari:
             id: "m1l8-q2",
             question: "Eyzenxauer matritsasiga ko'ra, eng katta strategik e'tibor qaysi toifadagi vazifalarga qaratilishi zarur?",
             options: [
-              "Shoshilinch bo'lgan, lekin kelajak uchun hech qanday foyda keltirmaydigan ishlarga",
-              "Faqat ijtimoiy tarmoqlardagi tasodifiy bildirishnomalarni ko'rib chiqishga",
-              "Muhim, ammo shoshilinch bo'lmagan (kelajak va rivojlanishga xizmat qiladigan) vazifalarga",
-              "Kunlik rejasiz, faqat eng oxirgi daqiqalarda yuzaga keladigan favqulodda ishlarga"
+              "Shoshilinch bo'lgan, lekin kelajak uchun hech qanday foyda keltirmaydigan arzimas ishlarga",
+              "Faqat ijtimoiy tarmoqlardagi tasodifiy kelgan bildirishnomalarni ko'rib chiqish ishlariga",
+              "Muhim, ammo shoshilinch bo'lmagan (kelajak va rivojlanishga xizmat qiluvchi) rejaviy ishlarga",
+              "Kunlik rejasiz, faqat eng oxirgi daqiqalarda yuzaga keladigan favqulodda shoshilinch ishlarga"
             ],
             correctAnswer: 2,
             explanation: "Uzoq muddatli yutuqlar muhim, lekin shoshilinch bo'lmagan strategik vazifalarga bog'liqdir."
@@ -651,16 +651,115 @@ Asosiy vaqt boshqaruvi metodlari:
             id: "m1l8-q3",
             question: "IT loyihasida haqiqiy muhandislik yetakchisi (Tech Lead) qiyin vaziyatda qanday yo'l tutadi?",
             options: [
-              "Yuzaga kelgan barcha texnik nosozliklarda faqat yangi kelgan xodimlarni ayblaydi",
+              "Yuzaga kelgan barcha texnik nosozliklarda faqat yangi kelgan xodimlarni ayblab o'tiradi",
               "Mas'uliyatni o'z zimmasiga oladi, aniq yechim taklif qiladi va jamoani qo'llab-quvvatlaydi",
-              "Muammo hal bo'lguniga qadar hech kim bilan muloqot qilmasdan chetda turadi",
-              "Loyiha kodini o'chirib tashlab, ishni boshqa kompaniyaga topshirishni talab qiladi"
+              "Muammo to'liq hal bo'lguniga qadar hech bir inson bilan muloqot qilmasdan chetda turadi",
+              "Loyiha kodini o'chirib tashlab, ishni butunlay boshqa kompaniyaga topshirishni talab qiladi"
             ],
             correctAnswer: 1,
             explanation: "Liderlik — mas'uliyatni olish, bosim ostida xotirjamlikni saqlash va jamoaga yordam berishdir."
           }
         ],
         summary: 'Vaqtni boshqarish va yetakchilik qobiliyati oddiy dasturchini jamoa sardori va texnik direktor darajasiga ko\'taradi.'
+      }
+    },
+    {
+      id: 'm1-l9',
+      moduleId: 'module-1',
+      title: "Relyatsion ma'lumotlar bazasi va SQL asoslari",
+      description: "Ma'lumotlar qanday tartibli saqlanadi? PostgreSQL, SQLite, jadvallar arxitekturasi, Primary/Foreign Key hamda asosiy SQL so'rovlari (SELECT, INSERT, UPDATE, JOIN).",
+      duration: '45 daqiqa',
+      difficulty: 'orta',
+      order: 9,
+      icon: 'Database',
+      content: {
+        theory: `Zamonaviy axborot tizimlarining yuragi — bu ma'lumotlar bazasidir (Database). Oddiy JSON yoki matnli fayllar bir necha ming yozuvdan so'ng sekinlashib, xotirani to'ldirib qo'yadi. Relyatsion ma'lumotlar bazasi (RDBMS — PostgreSQL, MySQL, SQLite) esa millionlab ma'lumotlarni sekundning mingdan bir ulushida topish va xavfsiz boshqarish imkonini beradi.
+
+### 📌 Relyatsion Modelning Asosiy Tushunchalari:
+1. **Jadval (Table)** — ma'lumotlar saqlanadigan ustun va qatorlardan iborat struktura (masalan, \`oquvchilar\`, \`kurslar\`).
+2. **Qator (Row / Record)** — aniq bitta ob'yekt haqidagi to'liq ma'lumot (masalan, Sarvar Salimov haqidagi barcha yozuvlar).
+3. **Ustun (Column / Field)** — ma'lumotning aniq bir turi (masalan, \`ism\`, \`yosh\`, \`ball\`).
+4. **Birlamchi Kalit (Primary Key - PK)** — har bir qatorni boshqalaridan yagona va takrorlanmas tarzda ajratib turuvchi maxsus ID (masalan: ID = 101).
+5. **Tashqi Kalit (Foreign Key - FK)** — bir jadvaldagi qatorni boshqa jadvaldagi qatorga mustahkam bog'lovchi kalit.
+
+### ⚡ Eng Asosiy SQL Buyruqlari (CRUD):
+- **SELECT** — ma'lumotlarni saralab o'qish:
+  \`SELECT ism, ball FROM oquvchilar WHERE ball >= 85 ORDER BY ball DESC;\`
+- **INSERT** — yangi ma'lumot qo'shish:
+  \`INSERT INTO oquvchilar (ism, familiya, sinf) VALUES ('Sarvar', 'Salimov', '11-A');\`
+- **UPDATE** — mavjud ma'lumotni tahrirlash:
+  \`UPDATE oquvchilar SET ball = 95 WHERE id = 1;\`
+- **DELETE** — ma'lumotni o'chirish:
+  \`DELETE FROM oquvchilar WHERE faol = false;\`
+- **INNER JOIN** — bir-biriga bog'langan 2 ta jadvalni birlashtirib bitta to'liq hisobot hosil qilish.
+
+### 🛡️ ACID Xususiyatlari:
+Relyatsion bazalar tranzaksiyalarning 4 ta oltin qoidasiga (Atomicity, Consistency, Isolation, Durability) tayanadi. Bu bank tizimlarida bir hisobdan pul yechilib, ikkinchisiga o'tmay qolishining oldini oladi.`,
+        realWorldExample: "Elektron kundalik (e-maktab): Agar barcha o'quvchilar, fanlar va baholar bitta aralash ro'yxatda saqlansa, millionlab takrorlanishlar vujudga keladi. Relyatsion bazada: 'Oquvchilar' jadvali, 'Fanlar' jadvali va ularni bog'lovchi 'Baholar' jadvali tuziladi. Har bir o'quvchining shaxsiy ID raqami orqali uning barcha choraklik baholari va dars qoldirishlari bir zumda hisoblab beriladi.",
+        practicalTask: "O'quv markazi uchun 'oquvchilar' va 'tolovlar' jadvallarini loyihalashtiring hamda faqat to'lovni to'liq amalga oshirgan 11-sinf o'quvchilarini chiqaruvchi SQL so'rovini tuzing.",
+        codeExample: {
+          language: 'sql',
+          code: `-- 1. O'quvchilar jadvalini yaratish
+CREATE TABLE oquvchilar (
+  id SERIAL PRIMARY KEY,
+  ism VARCHAR(50) NOT NULL,
+  familiya VARCHAR(50) NOT NULL,
+  sinf VARCHAR(10) DEFAULT '11-A',
+  ball INTEGER CHECK (ball >= 0 AND ball <= 100)
+);
+
+-- 2. Yangi o'quvchilarni kiritish
+INSERT INTO oquvchilar (ism, familiya, sinf, ball) VALUES 
+('Sarvar', 'Salimov', '11-A', 98),
+('Madina', 'Karimova', '11-A', 92),
+('Jasur', 'Aliyev', '11-B', 84);
+
+-- 3. A'lochi o'quvchilarni saralab olish
+SELECT ism, familiya, sinf, ball 
+FROM oquvchilar 
+WHERE ball >= 90 AND sinf = '11-A'
+ORDER BY ball DESC;`,
+          explanation: "Ushbu SQL skripti avval jadvalni cheklovlar (CHECK, NOT NULL) bilan yaratadi, so'ngra 11-A sinfidagi a'lochi o'quvchilarni yuqori balldan pastga qarab saralaydi."
+        },
+        quiz: [
+          {
+            id: 'm1l9-q1',
+            question: "Relyatsion ma'lumotlar bazasida Birlamchi Kalit (Primary Key) ning asosiy vazifasi nima?",
+            options: [
+              "Jadvaldagi har bir qatorni bir-biridan yagona va takrorlanmas tarzda ajratib turuvchi asosiy identifikator",
+              "Jadvalda faqat matnli so'zlarni saqlash uchun xizmat qiladigan va har kuni o'zgarib turuvchi oddiy ustun",
+              "Ma'lumotlar bazasiga xavfsiz kirish uchun foydalanuvchi tomonidan kiritiladigan 4 xonali maxfiy parol",
+              "Jadvaldan o'chirilgan barcha eski ma'lumotlarni qayta tiklash uchun xizmat qiladigan maxsus zaxira fayl"
+            ],
+            correctAnswer: 0,
+            explanation: "Primary Key har bir yozuvning yagona ID raqami bo'lib, takrorlanishi yoki bo'sh bo'lishi mumkin emas."
+          },
+          {
+            id: 'm1l9-q2',
+            question: "SQL tilida jadvaldagi mavjud yozuvlarni shart asosida tanlab chiqarish uchun qaysi sintaksis to'g'ri?",
+            options: [
+              "GET * FROM jadvallar WITH shartlar ORDER BY id DESC;",
+              "FETCH ALL FROM jadvallar MATCH shartlar GROUP BY ism;",
+              "SELECT * FROM jadvallar WHERE ball >= 80 ORDER BY ism;",
+              "FIND * FROM jadvallar FILTER ball >= 80 SORT BY ism;"
+            ],
+            correctAnswer: 2,
+            explanation: "SELECT ... FROM ... WHERE ... ORDER BY ... standart SQL so'rovlarining mumtoz tuzilmasidir."
+          },
+          {
+            id: 'm1l9-q3',
+            question: "Ikkita bir-biriga bog'liq jadvalni (masalan, o'quvchilar va ularning baholarini) birlashtirish operatori qaysi?",
+            options: [
+              "MERGE ALL FILES operatori",
+              "COMBINE DATASET operatori",
+              "UNION ALL ROWS operatori",
+              "INNER JOIN TABLE operatori"
+            ],
+            correctAnswer: 3,
+            explanation: "INNER JOIN umumiy kalit (Primary Key va Foreign Key) asosida ikkala jadvaldagi bog'langan yozuvlarni birlashtiradi."
+          }
+        ],
+        summary: "SQL va relyatsion arxitektura — dunyo IT bozoridagi har qanday jiddiy loyihaning poydevoridir. Jadvallar aloqalarini to'g'ri loyihalashtirish ma'lumotlar xavfsizligi va tezligini kafolatlaydi."
       }
     }
   ]

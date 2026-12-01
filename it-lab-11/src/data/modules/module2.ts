@@ -81,10 +81,10 @@ chmod +x script.sh`,
             id: "m2l1-q2",
             question: "Linuxda fayl huquqlaridagi \"rwxr-xr--\" yozuvi nimani anglatadi?",
             options: [
-              "Egasi: o'qish, yozish, ishga tushirish; Guruh: o'qish va ishga tushirish; Boshqalar: faqat o'qish",
-              "Faqat tizim ma'muri (root) faylni o'qiy oladi, boshqa barcha foydalanuvchilar uchun yopiq",
-              "Fayl internet orqali barcha foydalanuvchilar tomonidan erkin tahrirlanishi mumkin",
-              "Fayl shifrlangan bo'lib, uni ochish uchun maxsus xavfsizlik paroli talab qilinadi"
+              "Egasi: o'qish, yozish, ishga tushirish; Guruh: o'qish va bajarish; Boshqalar: faqat o'qish huquqi",
+              "Faqat tizim ma'muri (root) faylni o'qiy oladi, boshqa barcha foydalanuvchilar uchun butunlay yopiq",
+              "Fayl butun internet tarmog'i orqali barcha foydalanuvchilar tomonidan erkin o'zgartirilishi mumkin",
+              "Fayl kuchli shifrlangan bo'lib, uni ochish uchun har doim maxsus xavfsizlik paroli talab qilinadi"
             ],
             correctAnswer: 0,
             explanation: "rwx (7 - egasi), r-x (5 - guruh), r-- (4 - boshqalar) huquqlarini ifodalaydi."
@@ -239,10 +239,10 @@ server {
             id: "m2l3-q2",
             question: "Nginx veb-serverining Reverse Proxy sifatidagi eng asosiy xizmati nimadan iborat?",
             options: [
-              "Serverdagi barcha ma'lumotlar bazalarini avtomatik arxivlash",
-              "Tashqi so'rovlarni ichki server portlariga xavfsiz yo'naltirish",
-              "Foydalanuvchilar kompyuteriga yangi dasturlarni o'rnatish",
-              "Dasturchi yozgan frontend kodlarini avtomatik kompilyatsiya qilish"
+              "Serverdagi barcha ma'lumotlar bazalarini avtomatik arxivlash ishlari uchun",
+              "Tashqi so'rovlarni ichki server portlariga xavfsiz yo'naltirish ishlari uchun",
+              "Foydalanuvchilar kompyuteriga yangi dasturlarni o'rnatish operatsiyasi uchun",
+              "Dasturchi yozgan frontend kodlarini avtomatik kompilyatsiya qilish ishi uchun"
             ],
             correctAnswer: 1,
             explanation: "Reverse Proxy tashqi 80/443 so'rovlarni qabul qilib, ichki 3000, 8000 kabi portlarga yo'naltiradi."
@@ -251,10 +251,10 @@ server {
             id: "m2l3-q3",
             question: "SSH orqali parolsiz va buzib kirishdan himoyalangan eng xavfsiz ulanish usuli nima?",
             options: [
-              "Doimiy ravishda 4 xonali oddiy PIN-koddan foydalanish",
-              "Faqat bitta umumiy login va parolni jamoada tarqatish",
-              "SSH ochiq va yopiq kalitlar juftligi (Key Pair) orqali ulanish",
-              "Serverga har gal kirishda SMS tasdiqlash kodini kiritish"
+              "Doimiy ravishda 4 xonali oddiy raqamli PIN-koddan foydalanish uslubi",
+              "Faqat bitta umumiy login va parolni butun jamoada ochiq tarqatish yo'li",
+              "SSH ochiq va yopiq kalitlar juftligi (Key Pair) orqali ulanish uslubi",
+              "Serverga har gal kirishda faqat SMS tasdiqlash kodini kiritish yo'li"
             ],
             correctAnswer: 2,
             explanation: "SSH kalitlar juftligi (Public/Private key) parolli ulanishdan 100 barobar xavfsizroqdir."
@@ -304,9 +304,9 @@ docker images`,
             question: "Docker konteyneri bilan an'anaviy Virtual Mashina (VMware, VirtualBox) o'rtasidagi bosh farq nima?",
             options: [
               "Konteynerlar alohida og'ir OS o'rnatmasdan asosiy yadro orqali ishlaydi va juda yengil bo'ladi",
-              "Virtual mashinalar Docker konteynerlariga qaraganda 10 barobar tezroq ishga tushadi",
+              "Virtual mashinalar Docker konteynerlariga qaraganda 10 barobar tezroq ishga tushadigan vositadir",
               "Docker faqat oddiy matnli fayllarni arxivlash uchun xizmat qiladi, dasturlarni yurita olmaydi",
-              "Virtual mashinalar hech qanday operatsion tizim yadrosiga muhtoj bo'lmagan yagona vositadir"
+              "Virtual mashinalar hech qanday operatsion tizim yadrosiga muhtoj bo'lmagan yagona texnologiyadir"
             ],
             correctAnswer: 0,
             explanation: "Docker xost OS yadrosini umumiy ishlatadi, VM esa har bir tizim uchun to'liq OS o'rnatadi."
@@ -389,10 +389,10 @@ CMD ["node", "src/index.js"]`,
             id: "m2l5-q1",
             question: "Docker Image va Docker Container tushunchalari o'rtasidagi o'zaro munosabat qanday?",
             options: [
-              "Container avval yaratiladi, keyin undan qolip sifatida Image yasaladi",
-              "Ikkalasi aynan bitta tushuncha bo'lib, faqat nomlanishi turlicha qo'llaniladi",
+              "Container avval yaratiladi, so'ngra undan qolip sifatida yangi Image yasaladi albatta",
+              "Ikkala tushuncha ham mutlaqo bir xil bo'lib, faqat nomlanishi turlicha ishlatiladi",
               "Image — dastur qolipi (blueprint), Container esa uning xotirada ishlayotgan nusxasidir",
-              "Image faqat matnli fayllar uchun, Container esa faqat rasmlar uchun xizmat qiladi"
+              "Image faqat matnli fayllar uchun, Container esa faqat media rasmlar uchun xizmat qiladi"
             ],
             correctAnswer: 2,
             explanation: "Image bu dastur chizmasi (qolip), Container esa o'sha chizmadan yaratilgan tirik nusxadir."
@@ -479,10 +479,10 @@ volumes:
             id: "m2l6-q1",
             question: "Docker Volume xususiyati konteynerlashtirish arxitekturasida nima maqsadda qo'llaniladi?",
             options: [
-              "Konteynerdagi audio fayllarning ovoz balandligini avtomatik sozlash uchun",
+              "Konteynerdagi audio fayllarning ovoz balandligini avtomatik sozlash vazifasi uchun",
               "Konteyner o'chirilganda ham ma'lumotlar xavfsiz saqlanib qolishini ta'minlash uchun",
-              "Konteynerlar orasidagi internet trafigini to'xtatib qo'yish uchun",
-              "Dastur kodidagi sintaksis xatoliklarni avtomatik tuzatish uchun"
+              "Konteynerlar orasidagi butun internet trafigini to'xtatib qo'yish vazifasi uchun",
+              "Dastur kodidagi sintaksis xatoliklarni avtomatik tarzda to'g'rilab borish uchun"
             ],
             correctAnswer: 1,
             explanation: "Volume konteyner ichidagi ma'lumotlarni (masalan, SQL baza) xost tizimida doimiy saqlab qoladi."
@@ -491,10 +491,10 @@ volumes:
             id: "m2l6-q2",
             question: "Bir nechta bog'liq konteynerlarni (Frontend, Backend, Baza) bitta fayl orqali boshqarish vositasi qaysi?",
             options: [
-              "Docker Hub bulut ombori",
-              "Nginx Reverse Proxy moduli",
+              "Docker Hub bulutli ombori tizimi",
+              "Nginx Reverse Proxy maxsus moduli",
               "Docker Compose (docker-compose.yml)",
-              "Kubernetes Ingress kontrolleri"
+              "Kubernetes Ingress kontroller vositasi"
             ],
             correctAnswer: 2,
             explanation: "Docker Compose bitta buyruq bilan ko'p servisli butun ekotizimni ishga tushirish imkonini beradi."
@@ -582,10 +582,10 @@ jobs:
             id: "m2l7-q2",
             question: "GitHub Actions workflow konfiguratsiya fayllari asosan qaysi formatda yoziladi?",
             options: [
-              "JSON (.json) formatida",
-              "YAML (.yml yoki .yaml) tilida",
-              "XML (.xml) belgilash tilida",
-              "INI (.ini) konfiguratsiya tilida"
+              "Standart JSON (.json) formatida",
+              "Zamonaviy YAML (.yml / .yaml) tilida",
+              "Kengaytirilgan XML (.xml) tilida",
+              "Oddiy INI (.ini) konfiguratsiyasida"
             ],
             correctAnswer: 1,
             explanation: "GitHub Actions vazifalar ketma-ketligi qat'iy indentatsiyaga asoslangan YAML tilida tuziladi."
@@ -594,10 +594,10 @@ jobs:
             id: "m2l7-q3",
             question: "Avtomatlashtirilgan CI (Continuous Integration) amaliyotining eng katta amaliy foydasi nima?",
             options: [
-              "Saytga tashrif buyuruvchilar sonini avtomatik ravishda oshirib boradi",
-              "Dasturchi kompyuteriga yangi operatsion tizimlarni mustaqil yuklab beradi",
-              "Koddagi xatolarni avtomatik tarzda, inson omilisiz har bir pushda zudlik bilan aniqlaydi",
-              "Dasturchilarning barcha shaxsiy parollarini internetda ochiq e'lon qilib boradi"
+              "Saytga tashrif buyuruvchilar umumiy sonini avtomatik ravishda oshirib boradi",
+              "Dasturchi kompyuteriga yangi operatsion tizimlarni mustaqil tarzda yuklab beradi",
+              "Koddagi xatolarni avtomatik tarzda, inson omilisiz har bir pushda aniqlaydi",
+              "Dasturchilarning barcha shaxsiy maxfiy parollarini internetda ochiq e'lon qiladi"
             ],
             correctAnswer: 2,
             explanation: "CI koddagi xatolarni real vaqtda avtomatik testlar orqali topib, asosiy tarmoq buzilishini oldini oladi."
@@ -652,10 +652,10 @@ test('Manfiy sonlarni to\'g\'ri qo\'shish', () => {
             id: "m2l8-q1",
             question: "CD (Continuous Deployment) amaliyoti dasturiy ta'minotni yetkazib berishda nimani anglatadi?",
             options: [
-              "Barcha testlardan muvaffaqiyatli o'tgan kodni avtomatik ravishda jonli serverga deploy qilish",
-              "Dastur kodini fleshkaga ko'chirib, server xonasidagi kompyuterga qo'lda o'rnatish",
-              "Har kuni kechasi serverdagi barcha ma'lumotlar bazalarini butunlay tozalab tashlash",
-              "Loyiha kodini har safar o'zgarganda boshqa dasturlash tiliga qo'lda o'girib chiqish"
+              "Barcha testlardan muvaffaqiyatli o'tgan kodni avtomatik tarzda jonli serverga deploy qilish",
+              "Dastur kodini fleshkaga ko'chirib, server xonasidagi kompyuterga qo'lda borib o'rnatish",
+              "Har kuni kechasi serverdagi barcha ma'lumotlar bazalarini butunlay tozalab tashlash amali",
+              "Loyiha kodini har safar o'zgarganda butunlay boshqa dasturlash tiliga qo'lda o'girib chiqish"
             ],
             correctAnswer: 0,
             explanation: "CD orqali testdan o'tgan har bir yangi commit zudlik bilan jonli (production) tizimga chiqariladi."
@@ -676,10 +676,10 @@ test('Manfiy sonlarni to\'g\'ri qo\'shish', () => {
             id: "m2l8-q3",
             question: "Dasturiy ta'minotda avtomatlashtirilgan testlar piramidasi qanday iyerarxiyaga asoslanadi?",
             options: [
-              "Faqat qo'lda tekshiriladigan testlar eng ko'p bo'lishi shart",
+              "Faqatgina qo'lda tekshiriladigan sekin testlar eng ko'p bo'lishi talab etiladi",
               "Ko'p sonli tezkor Unit testlar, o'rtacha Integration va kam sonli E2E testlar",
-              "Faqat og'ir vizual End-to-End testlar butun tizimni qamrab olishi kerak",
-              "Test yozish shart emas, barcha xatolarni foydalanuvchilar o'zi topishi kerak"
+              "Faqat og'ir vizual End-to-End testlar butun tizimni to'liq qamrab olishi lozim",
+              "Test yozish shart emas, loyihadagi barcha xatolarni foydalanuvchi o'zi topadi"
             ],
             correctAnswer: 1,
             explanation: "Test piramidasi poydevori arzon va tezkor Unit testlardan, cho'qqisi esa E2E testlardan iborat."

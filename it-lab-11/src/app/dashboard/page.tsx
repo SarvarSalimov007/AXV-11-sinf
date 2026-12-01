@@ -63,7 +63,7 @@ const allBadges: BadgeDef[] = [
   {
     id: 'IT mutaxassisi',
     title: 'IT mutaxassisi',
-    description: 'Barcha 36 ta darsni to\'liq tamomladingiz',
+    description: 'Barcha 39 ta darsni to\'liq tamomladingiz',
     icon: Award,
     color: 'from-purple-600 to-pink-600',
     glow: 'rgba(168, 85, 247, 0.4)'
@@ -92,7 +92,7 @@ export default function DashboardPage() {
     if (completedLessons.length >= 1) addBadge('Birinchi qadam');
     if (completedLessons.length >= 5) addBadge('Izlanuvchi');
     if (completedModulesCount >= 1) addBadge('Modul ustasi');
-    if (completedLessons.length >= 36) addBadge('IT mutaxassisi');
+    if (completedLessons.length >= 39) addBadge('IT mutaxassisi');
   }, [mounted, completedLessons.length, completedModulesCount, addBadge]);
 
   const allLessonsMap = getAllLessons();
@@ -340,7 +340,7 @@ export default function DashboardPage() {
               <BookOpen className="w-5 h-5 text-blue-500 dark:text-blue-400" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-              {completedLessons.length} <span className="text-xs text-slate-400 font-normal">/ 36 ta</span>
+              {completedLessons.length} <span className="text-xs text-slate-400 font-normal">/ 39 ta</span>
             </div>
             <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-2 inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />

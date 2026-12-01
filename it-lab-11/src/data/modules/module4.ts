@@ -69,10 +69,10 @@ Frilanserning 3 ta ustuni:
             id: "m4l1-q1",
             question: "Frilanser (mustaqil mutaxassis) ning an'anaviy ofis xodimidan asosiy farqi nimada?",
             options: [
-              "Frilanser hech qachon kompyuter texnologiyalaridan foydalanmaydi",
-              "Frilanser ish joyi, vaqti va mijozlarini o'zi mustaqil tanlaydi",
-              "Frilanserga bajarilgan ishlari uchun hech qanday haq to'lanmaydi",
-              "Frilanser faqat kechasi va dam olish kunlarida ishlashga majburdir"
+              "Faqat kompyuter o'yinlari yaratishga ixtisoslashgan kichik dasturiy ta'minot kompaniyasi",
+              "Noaniqlik sharoitida tez sur'atlarda o'sishga mo'ljallangan innovatsion yangi biznes loyihasi",
+              "Davlat tomonidan moliyalashtiriladigan va o'n yillab o'zgarmasdan ishlaydigan tashkilot",
+              "Faqat eskirgan kompyuter ehtiyot qismlarini ta'mirlash bilan shug'ullanuvchi kichik ustaxona"
             ],
             correctAnswer: 1,
             explanation: "Frilanser erkin jadval asosida bir nechta global mijozlar bilan to'g'ridan-to'g'ri shartnoma qiladi."
@@ -93,10 +93,10 @@ Frilanserning 3 ta ustuni:
             id: "m4l1-q3",
             question: "Frilans faoliyatida buyurtmachilar ishonchini qozonish uchun eng qimmatli aktiv nima?",
             options: [
-              "Eng oxirgi modeldagi qimmatbaho stol kompyuteri",
-              "Kompyuter o'yinlarida to'plangan virtual ballar",
-              "Ijtimoiy tarmoqlardagi tasodifiy obunachilar soni",
-              "Mijozlarning ijobiy sharhlari (5-star review) va ishonch"
+              "Yangi mahsulotni ishlab chiqishdan oldin uning bozor talabiga to'liq mos kelishini tekshirish",
+              "Dastur dizaynini har kuni yangi ranglarga bo'yab, animatsiyalarni ko'paytirib borish amali",
+              "Kompaniya logotipini butun shahar bo'ylab bilbordlarga joylashtirib reklama qilib chiqish",
+              "Loyiha kodini hech qachon internetga yuklamasdan faqat shaxsiy fleshkada saqlab yurish"
             ],
             correctAnswer: 3,
             explanation: "Mijozlarning 5 yulduzli tavsiflari va toza obro' yangi qimmatbaho shartnomalarni jalb qiladi."
@@ -142,10 +142,10 @@ Mukammal portfolio sahifasi tarkibi:
             id: "m4l2-q1",
             question: "IT sohasida endi ish boshlayotgan yosh mutaxassis uchun eng ishonchli va kuchli hujjat nima?",
             options: [
-              "Qog'ozda chop etilgan ko'p sahifali rezyume va rasmiy diplom",
-              "Real loyihalar joylangan shaxsiy Portfolio va GitHub profili",
-              "Ijtimoiy tarmoqdagi fotosuratlar va qiziqishlar to'plami",
-              "Turli tadbirlarda qatnashilganligi haqidagi qog'oz guvohnoma"
+              "Muammoni aniqlash -> Empatiya -> Prototip -> Testlash -> Kodlash jarayonlari ketma-ketligi",
+              "Empatiya (His qilish) -> Muammoni aniqlash -> G'oya -> Prototip -> Testlash ketma-ketligi",
+              "Kodlash -> Reklama qilish -> Sotish -> Testlash -> Dizayn chizish jarayonlari ketma-ketligi",
+              "Faqat investor topish -> Ofis ijaraga olish -> Dasturchi yollash -> Boshqaruv ketma-ketligi"
             ],
             correctAnswer: 1,
             explanation: "Dasturchining haqiqiy kuchi uning tirik, ishlayotgan loyihalari va GitHub dagi kodi bilan o'lchanadi."
@@ -166,10 +166,10 @@ Mukammal portfolio sahifasi tarkibi:
             id: "m4l2-q3",
             question: "Portfolioni shakllantirishda qaysi strategiya ish beruvchida eng yuqori taassurot qoldiradi?",
             options: [
-              "Internetdan ko'chirib olingan 50 ta chala va ishlamaydigan oddiy sahifa",
-              "Hech qanday kod ko'rsatmasdan faqat quruq va'dalar yozilgan varaq",
-              "Boshqa dasturchilar yozgan kodlarni o'z nomidan soxta qilib ko'rsatish",
-              "3-4 ta to'liq yakunlangan, xatosiz, chiroyli va real muammoni yechuvchi loyiha"
+              "Mahsulotning tayyor dasturiy kodini darhol serverga deploy qilish bosqichi hisoblanadi",
+              "Faqat matnli so'zlardan iborat texnik shartnoma hujjatini chop etish amaliyoti hisoblanadi",
+              "Kompaniya xodimlarining yillik ish haqini hisob-kitob qilish jarayoni hisoblanadi albatta",
+              "G'oyani tez va arzon usulda vizual ko'rish hamda foydalanuvchida sinash modeli hisoblanadi"
             ],
             correctAnswer: 3,
             explanation: "Sifat miqdordan doimo ustun: bir nechta to'liq mukammal loyiha 50 ta chala loyihadan ancha qimmatli."
@@ -233,10 +233,10 @@ Chiroyli GitHub profili sirlari:
             id: "m4l3-q2",
             question: "Loyiha repozitoriysidagi README.md faylida qanday ma'lumotlar yoritilishi shart?",
             options: [
-              "Faqat dasturchining shaxsiy avtobiografiyasi va maktab baholari",
-              "Hech qanday matnsiz faqat dasturning litsenziya kodi raqamlari",
-              "Loyiha maqsadi, skrinshotlar, texnologiyalar va ishga tushirish yo'riqnomasi",
-              "Faqat kompyuterga operatsion tizimni qayta o'rnatish bo'yicha darslik"
+              "O'quvchining kompyuter monitori qanchalik toza ekanligi haqidagi qisqa texnik izoh bayoni",
+              "Dasturchining qaysi dasturlash tilini eng ko'p yaxshi ko'rishi haqidagi shaxsiy fikri",
+              "Foydalanuvchining mahsulotdan foydalanishda duch kelgan haqiqiy qiyinchiligi (Pain point)",
+              "Dasturiy mahsulotning server xotirasida qancha joy egallashi haqidagi texnik hisoboti"
             ],
             correctAnswer: 2,
             explanation: "README — loyihaning yuzi bo'lib, boshqa dasturchilarga kodni tushunish va ishga tushirishga yordam beradi."
@@ -308,10 +308,10 @@ Keling, tafsilotlarni qisqa suhbatda muhokama qilamiz!"`,
             id: "m4l4-q2",
             question: "Proposal xatining dastlabki 2 ta qatori nega butun loyihani yutib olishda eng muhim qism hisoblanadi?",
             options: [
-              "Chunki mijoz arizalar ro'yxatida faqat birinchi 2 qatorni ko'rib, o'qish yoki o'chirishni hal qiladi",
-              "Chunki qolgan qatorlar xalqaro qonunchilikka ko'ra brauzerlar tomonidan ko'rsatilmaydi",
-              "Chunki taklif xatining birinchi qatorlariga faqat grafik rasm va kulgichlar qo'yiladi",
-              "Chunki birinchi ikki qatorda dasturchining bank kartasi ma'lumotlari yozilishi shart"
+              "Foydalanuvchilarning real ehtiyojlarini o'rganmasdan, hech kimga kerakmas dastur yaratish tufayli",
+              "Kompyuter texnologiyalari va dasturlash tillari haddan tashqari tez rivojlanib ketganligi sababli",
+              "Startap asoschilari faqat bitta emas, balki birdaniga bir necha kompyuterdan foydalanganligi tufayli",
+              "Barcha startaplar uchun dunyo miqyosida qat'iy davlat cheklovlari va taqiqlari joriy etilganligi bois"
             ],
             correctAnswer: 0,
             explanation: "Mijoz 50 ta taklif orasidan birinchi 2 qatori uning muammosiga to'g'ri kelgan arizalarnigina ochib o'qiydi."
@@ -320,9 +320,9 @@ Keling, tafsilotlarni qisqa suhbatda muhokama qilamiz!"`,
             id: "m4l4-q3",
             question: "Mijoz bilan loyiha davomida kutilmagan bahsli vaziyat yuzaga kelsa, professional dasturchi qanday yo'l tutadi?",
             options: [
-              "Mijozga qo'pol so'zlar yozib, uning barcha akkauntlarini butunlay bloklab qo'yadi",
-              "Barcha texnik kamchiliklarda faqat buyurtmachini ayblab, darhol kompyuterni o'chiradi",
-              "Loyihani yarim yo'lda tashlab, boshqa yangi buyurtmachi va mijozlar qidirishga o'tadi",
+              "Mijozga qo'pol so'zlar yozib, uning barcha akkauntlarini darhol butunlay bloklab qo'yadi",
+              "Barcha texnik kamchiliklarda faqat buyurtmachini ayblab, darhol kompyuterni o'chirib qo'yadi",
+              "Loyihani yarim yo'lda tashlab, boshqa yangi buyurtmachi va mijozlar qidirishga o'tib ketadi",
               "Vazminlik bilan mijozning xavotirini tinglab, o'zaro manfaatli muqobil yechim taklif qiladi"
             ],
             correctAnswer: 3,
@@ -373,10 +373,10 @@ Oltin Qoidalar:
             id: "m4l5-q1",
             question: "Fixed-Price (qat'iy narxli) loyihalarda dasturchi uchun eng katta potensial xavf nima hisoblanadi?",
             options: [
-              "Loyiha ustida ishlash jarayonida internet aloqasi tezligi me'yordan oshib ketishi xavfi",
-              "Mijozning qo'shimcha bepul talablar qo'shib (scope creep) ish hajmini haddan tashqari oshirishi",
+              "Loyiha ustida ishlash jarayonida internet tezligi belgilangan me'yordan oshib ketishi xavfi",
+              "Mijozning qo'shimcha bepul talablar qo'shib (scope creep) loyiha hajmini oshirishi xavfi",
               "Dasturchi kompyuteri xotirasidagi bo'sh joyning kutilmaganda birdaniga ko'payib ketishi xavfi",
-              "Mijoz dasturchiga oldindan belgilangan kelishuvdan 2 barobar ko'proq mukofot puli to'lashi xavfi"
+              "Mijoz dasturchiga oldindan kelishilgan byudjetdan 2 barobar ko'proq mukofot puli to'lashi xavfi"
             ],
             correctAnswer: 1,
             explanation: "Scope Creep — shartnomada bo'lmagan yangi vazifalar qo'shilishi natijasida ishning cho'zilib ketishidir."
@@ -385,10 +385,10 @@ Oltin Qoidalar:
             id: "m4l5-q2",
             question: "To'g'ridan-to'g'ri mijoz bilan yangi shartnoma tuzganda moliyaviy xavfsizlik uchun qanday qoidaga amal qilinadi?",
             options: [
-              "Hech qanday oldindan to'lov olmasdan butun ishni to'liq bitkazib topshirish",
-              "Loyiha boshlanishidan oldin kamida 30-50 foiz avans to'lovini rasmiylashtirib olish",
-              "Barcha server parollarini mijozga birinchi kundan tekinga taqdim etish",
-              "Faqat og'zaki kelishuvga tayanib, yozma shartnomalar tuzmasdan ishlash"
+              "Faqat kompaniyaning eng qimmatli moddiy asbob-uskunalari ro'yxati yozilgan moliyaviy hujjat",
+              "Mahsulot nima uchun kerakligi, qaysi muammoni hal qilishi va qanday foyda berishi haqidagi bayon",
+              "Foydalanuvchilar saytga kirish uchun kiritishi shart bo'lgan barcha maxfiy shifrlangan parollar",
+              "Dastur kodidagi barcha funksiyalar va o'zgaruvchilarning inglizcha texnik tavsiflari ro'yxati"
             ],
             correctAnswer: 1,
             explanation: "Avans to'lovi mijozning niyati jiddiy ekanligini kafolatlaydi va vaqtni bekor ketishidan asraydi."
@@ -397,10 +397,10 @@ Oltin Qoidalar:
             id: "m4l5-q3",
             question: "O'z xizmatlari uchun soatlik yoki loyiha narxini belgilashda qaysi omillar asos qilib olinadi?",
             options: [
-              "Har kuni ertalab tasodifiy raqamlar generatori orqali narx tanlash",
-              "Faqat eng past narxni qo'yib, boshqa barcha dasturchilar bilan urishish",
-              "O'z malakangiz, sarflanadigan vaqt, xarajatlar va bozordagi o'rtacha narxlar tahlili",
-              "Barcha loyihalar uchun dunyodagi eng qimmat narxni istisnosiz belgilash"
+              "Faqat dasturiy ta'minotning manba kodlarini butunlay bepul tarqatib daromad ko'rish yo'li",
+              "Har bir foydalanuvchidan saytga kirgan har bir soniyasi uchun alohida naqd pul undirish yo'li",
+              "Asosiy xizmatlarni bepul qilib, qo'shimcha qulay imkoniyatlar uchun pullik obuna joriy qilish",
+              "Foydalanuvchi shaxsiy ma'lumotlarini o'g'irlab, turli reklama agentliklariga pullash amali"
             ],
             correctAnswer: 2,
             explanation: "Narx shakllantirish o'z tajribangiz, bozor talabi va sarflanadigan aniq soatlar tahliliga asoslanadi."
@@ -444,10 +444,10 @@ Eng zo'r g'oyalar osmondan tushmaydi, balki kundalik hayotdagi haqiqiy og'riq va
             id: "m4l6-q1",
             question: "Texnologik startapning an'anaviy kichik biznesdan (masalan, novvoyxona) eng asosiy farqi nima?",
             options: [
-              "Startap texnologiya hisobiga tez va ulkan masshtablash (global kengayish) salohiyatiga ega",
-              "Startap doimiy ravishda faqat moliyaviy zarar ko'rish uchun tashkil qilinadi",
-              "Startap jamoasida hech qachon zamonaviy kompyuter va internetdan foydalanilmaydi",
-              "Startap faqat bitta mahalla yoki qishloq hududida xizmat ko'rsatish bilan cheklanadi"
+              "Bozor talabini chuqur tekshirmasdan, hech kimga kerak bo'lmagan mahsulot yaratganliklari sababli",
+              "Dastur kodida juda ko'p chiroyli shriftlar va rangli vizual animatsiyalar ishlatilgani tufayli",
+              "Startap jamoasi ish vaqtida faqat ingliz tilida gaplashishni qat'iy talab qilib qo'ygani sababli",
+              "Jamoa xodimlari kompyuter klaviaturasida tez yozish bo'yicha maxsus sinovdan o'ta olmagani bois"
             ],
             correctAnswer: 0,
             explanation: "Startap innovatsion dasturiy yechimlar yordamida dunyo bo'ylab millionlab mijozlarga tezkor kengaya oladi."
@@ -456,10 +456,10 @@ Eng zo'r g'oyalar osmondan tushmaydi, balki kundalik hayotdagi haqiqiy og'riq va
             id: "m4l6-q2",
             question: "Kelajakda muvaffaqiyatli bo'ladigan startap uchun eng to'g'ri va ishonchli g'oyalar qayerdan topiladi?",
             options: [
-              "Faqat ilmiy-fantastik badiiy filmlar va multfilmlarni tomosha qilishdan",
-              "Boshqa mashhur dasturlarning dizaynini 100 foiz o'zgarishsiz ko'chirib olishdan",
-              "Odamlar kundalik hayotda duch kelayotgan real og'riq va muammolarni chuqur kuzatishdan",
-              "Internetdagi tasodifiy o'yinlarni shunchaki boshqa nom bilan qayta nomlashdan"
+              "Dasturni mukammal darajaga yetkazguncha 5 yil davomida hech bir mijozga ko'rsatmasdan ishlab o'tirish",
+              "Barcha dasturchilarni ishdan bo'shatib, loyihani faqat chet ellik maslahatchilarga topshirib qo'yish",
+              "Fikr-mulohazalar (feedback) asosida mahsulot yo'nalishini yangi talabga moslab o'zgartirish (Pivot)",
+              "Loyiha manba kodlarini butunlay o'chirib tashlab, dasturlash sohasidan butun umrga voz kechib ketish"
             ],
             correctAnswer: 2,
             explanation: "Eng kuchli startaplar (Uber, Airbnb, Telegram) insoniyatning mavjud katta og'riqli muammosini hal qilgan."
@@ -468,10 +468,10 @@ Eng zo'r g'oyalar osmondan tushmaydi, balki kundalik hayotdagi haqiqiy og'riq va
             id: "m4l6-q3",
             question: "Yangi boshlayotgan startap asoschilarining 90 foizi qaysi xato tufayli muvaffaqiyatsizlikka uchraydi?",
             options: [
-              "Bozorga rejalashtirilgan muddatdan ancha erta chiqib ketganliklari tufayli",
-              "Loyiha uchun eng so'nggi zamonaviy dasturlash tillarini tanlaganliklari tufayli",
-              "Kompaniyaga rasmiy yuridik nom tanlashda uzoq vaqt ikkilanib qolganliklari tufayli",
-              "Bozor talabini tekshirmasdan, hech kimga kerak bo'lmagan mahsulot yaratganliklari tufayli"
+              "Faqat eng qimmatbaho reklama roliklarini suratga olib televideniyeda namoyish etib borish",
+              "Dastur kodidagi barcha satrlarni faqat bitta satrga birlashtirib joylashtirib chiqish amali",
+              "Barcha jamoa a'zolariga yangi rusumdagi shaxsiy avtomobillar xarid qilib berish rejasi",
+              "Haqiqiy foydalanuvchilar bilan muntazam suhbatlashish va mahsulot sinovlarini o'tkazish"
             ],
             correctAnswer: 3,
             explanation: "Mijozlarga kerak bo'lmagan mahsulotni ishlab chiqish (No market need) startaplar halokatining 1-raqamli sababidir."
@@ -526,7 +526,7 @@ MVP tamoyili:
             options: [
               "Dunyodagi eng mukammal va eng chiroyli animatsiyalarga ega bo'lgan dizaynni yaratish",
               "Minimal xarajat va vaqt bilan g'oyaning tirikligini real foydalanuvchilar orqali tekshirish",
-              "Loyiha kodini hech kimga ko'rsatmasdan 10 yil davomida qat'iy maxfiy saqlab turish",
+              "Loyiha kodini hech kimga ko'rsatmasdan 10 yil davomida qat'iy maxfiy saqlab turish yo'li",
               "Kompaniyani hali dastur yozilmasidan oldin zudlik bilan chet ellik investorlarga sotish"
             ],
             correctAnswer: 1,
@@ -536,10 +536,10 @@ MVP tamoyili:
             id: "m4l7-q2",
             question: "LinkedIn asoschisi Reid Hoffman MVP haqida qanday mashhur qoidani ilgari surgan?",
             options: [
-              "Hech qachon shoshilmang, dastur mukammal bo'lmaguncha uni hech kimga ko'rsatmang",
-              "Har qanday yangi startap kamida 10 million dollar byudjet bilan boshlanishi shart",
-              "Agar mahsulotingizning birinchi versiyasidan uyalmasangiz, demak siz bozorga juda kech chiqibsiz",
-              "Dastur kodini faqat o'z oila a'zolaringiz sinovdan o'tkazishi eng to'g'ri yo'ldir"
+              "Hech qachon shoshilmang, dastur mukammal bo'lmaguncha uni hech kimga ko'rsatmang aslo",
+              "Har qanday yangi startap kamida 10 million dollar byudjet bilan boshlanishi shartdir",
+              "Agar mahsulotingizning birinchi versiyasidan uyalmasangiz, demak bozorga juda kech chiqibsiz",
+              "Dastur kodini faqat o'z oila a'zolaringiz sinovdan o'tkazishi eng to'g'ri oqilona yo'ldir"
             ],
             correctAnswer: 2,
             explanation: "Mukammallikka intilib yillab o'tirish — startapning o'limidir. Tezroq bozorga chiqib xatolardan o'rganish shart."
@@ -549,9 +549,9 @@ MVP tamoyili:
             question: "Startapdagi \"Build - Measure - Learn\" (Qur - O'lcha - O'rgan) doiraviy sikli nima vazifani bajaradi?",
             options: [
               "Mijozlar fikri va tahliliy ma'lumotlar asosida mahsulotni to'xtovsiz takomillashtirib borish",
-              "Faqat maktab imtihonlarida a'lo baholar olish uchun nazariy konspektlar yozib borish",
-              "Kompyuter protsessorining haroratini soat sayin maxsus asboblar bilan o'lchab turish",
-              "Faqat kitob do'konlaridan startaplar haqidagi yangi adabiyotlarni xarid qilish"
+              "Faqat maktab imtihonlarida a'lo baholar olish uchun nazariy konspektlar yozib borish amali",
+              "Kompyuter protsessorining haroratini soat sayin maxsus asboblar bilan o'lchab turish ishi",
+              "Faqat kitob do'konlaridan startaplar haqidagi yangi ilmiy adabiyotlarni xarid qilib o'qish"
             ],
             correctAnswer: 0,
             explanation: "Muntazam takomillashtirish orqali startap mijozlar sevadigan haqiqiy mahsulotga aylanadi."
@@ -617,9 +617,9 @@ Lean Canvas ning 9 ta bloki:
             id: "m4l8-q2",
             question: "Lean Canvas dagi \"Unique Value Proposition\" (Noyob qimmatli taklif) nimani ifodalaydi?",
             options: [
-              "Dasturiy mahsulotning yillik obuna narxi qancha dollar ekanligining aniq raqami",
-              "Foydalanuvchilar veb-saytga kirish uchun kiritadigan maxfiy shifrlangan paroli",
-              "Mahsulotning server xotirasidan qancha megabayt joy egallashi haqidagi ma'lumot",
+              "Dasturiy mahsulotning yillik obuna narxi qancha dollar ekanligining aniq rasmiy raqami",
+              "Foydalanuvchilar veb-saytga kirish uchun kiritadigan maxfiy shifrlangan xavfsiz paroli",
+              "Mahsulotning server xotirasidan qancha megabayt joy egallashi haqidagi texnik ma'lumot",
               "Mahsulotingiz raqobatchilardan nimasi bilan yaxshiroqligi va mijoz nega sizni tanlashi sababi"
             ],
             correctAnswer: 3,
@@ -681,10 +681,10 @@ Hozirgacha 500 dan ortiq o'quvchi platformamizda ta'lim oldi. Bugun biz loyihani
             id: "m4l9-q1",
             question: "Investorlar uchun tayyorlanadigan Pitch Deck taqdimot slaydlarida qaysi qoidaga amal qilinadi?",
             options: [
-              "Har bir slaydga 500 ta so'zdan iborat mayda matnlarni to'ldirib yozish",
-              "Matnni minimal qilib, katta vizual suratlar, grafiklar va asosiy raqamlarni aks ettirish",
-              "Barcha slaydlarni faqat qora va oq ranglarda, hechsiz oddiy qilib tayyorlash",
-              "Taqdimotda hech qanday raqamlar, grafiklar yoki loyiha natijalarini ko'rsatmaslik"
+              "Har bir slaydga 500 ta so'zdan iborat matnlarni to'ldirib yozib chiqish amaliyoti",
+              "Matnni minimal qilib, katta vizual suratlar, grafiklar va asosiy raqamlarni ko'rsatish",
+              "Barcha slaydlarni faqat qora va oq ranglarda, hechsiz oddiy qilib tayyorlash amaliyoti",
+              "Taqdimotda hech qanday raqamlar, grafiklar yoki loyiha natijalarini ko'rsatmaslik yo'li"
             ],
             correctAnswer: 1,
             explanation: "Investorlar slayddagi uzun matnni o'qishdan ko'ra, sizning nutqingiz va asosiy raqamlarga e'tibor qaratadi."
@@ -693,9 +693,9 @@ Hozirgacha 500 dan ortiq o'quvchi platformamizda ta'lim oldi. Bugun biz loyihani
             id: "m4l9-q2",
             question: "Elevator Pitch (Lift taqdimoti) formati o'zining qanday xususiyati bilan mashhur?",
             options: [
-              "Faqat lift ichida gapirish shart bo'lgan qat'iy qoidaga egaligi bilan",
-              "Kamida 3 soat davom etadigan ilmiy konferensiya ma'ruzasi ekanligi bilan",
-              "Faqat yozma ravishda xat orqali yuboriladigan hujjat shakli hisoblanishi bilan",
+              "Faqat bino lifti ichida gapirish shart bo'lgan qat'iy professional qoidaga egaligi bilan",
+              "Kamida 3 soat davom etadigan murakkab ilmiy konferensiya ma'ruzasi ekanligi bilan albatta",
+              "Faqat rasmiy yozma ravishda xat orqali yuboriladigan qog'oz hujjat shakli hisoblanishi bilan",
               "Loyiha mohiyatini 30-60 soniya ichida o'ta lo'nda va esda qolarli tushuntirib berish bilan"
             ],
             correctAnswer: 3,
@@ -755,10 +755,10 @@ Qoida: Agar bitta burchak o'zgarsa (masalan, muddat qisqarsa), qolgan burchaklar
             id: "m4l10-q1",
             question: "Loyiha boshqaruvidagi mashhur \"Muhandislik uchburchagi\" (Triple Constraint) qaysi elementlardan iborat?",
             options: [
-              "Monitor, klaviatura va kompyuter sichqonchasi",
-              "HTML teglari, CSS stillari va JavaScript funksiyalari",
-              "Ish hajmi (Scope), Muddat (Time) va Xarajat/Byudjet (Cost)",
-              "Ertalabki reja, tushlik tanaffusi va kechki hisobot"
+              "Stol kompyuteri, sifatli monitor, klaviatura hamda sichqoncha",
+              "Standart HTML teglari, CSS stillari va JavaScript funksiyalari",
+              "Ish hajmi (Scope), Muddat (Time) va Xarajat/Byudjet (Cost) tizimi",
+              "Ertalabki reja, tushlik tanaffusi va kechki kunlik hisobot amali"
             ],
             correctAnswer: 2,
             explanation: "Hajm, vaqt va xarajat — loyihaning sifatini belgilovchi va o'zaro bog'liq 3 ta asosiy cheklovdir."
@@ -779,10 +779,10 @@ Qoida: Agar bitta burchak o'zgarsa (masalan, muddat qisqarsa), qolgan burchaklar
             id: "m4l10-q3",
             question: "Agile (Egiluvchan) loyiha boshqaruvi metodologiyasining eng ustuvor qadriyati nima?",
             options: [
-              "Qat'iy qog'ozbozlik va o'zgarmas ko'p yillik rejalarga ko'r-ko'rona amal qilish",
+              "Qat'iy qog'ozbozlik va o'zgarmas ko'p yillik rejalarga ko'r-ko'rona amal qilib yashash",
               "O'zgarishlarga tezkor moslashish, ishlaydigan dastur va mijoz bilan uzluksiz hamkorlik",
-              "Mijozlar bilan loyiha bitguniga qadar hech qanday muloqot qilmaslik",
-              "Loyiha davomida xavfsizlik va sifatni tekshiruvchi testlarni butunlay bekor qilish"
+              "Mijozlar bilan loyiha to'liq bitguniga qadar hech qanday aloqa yoki muloqot qilmaslik",
+              "Loyiha davomida xavfsizlik va sifatni tekshiruvchi barcha testlarni butunlay to'xtatish"
             ],
             correctAnswer: 1,
             explanation: "Agile o'zgaruvchan bozor sharoitida mijoz talablariga moslashib tezkor natija chiqarishga urg'u beradi."
@@ -834,10 +834,10 @@ Ish jarayonini vizual doska (Board) orqali boshqarish. Asosiy ustunlar: To Do (Q
             id: "m4l11-q1",
             question: "Scrum metodologiyasidagi \"Sprint\" tushunchasi nimani anglatadi?",
             options: [
-              "Kompaniya xodimlari o'rtasida o'tkaziladigan sport yugurish musobaqasi",
-              "Loyiha jamoasi har yili bir marotaba topshiradigan rasmiy yakuniy hisobot",
+              "Kompaniya xodimlari o'rtasida dam olish kunlari o'tkaziladigan sport yugurish musobaqasi",
+              "Loyiha jamoasi har yili bir marotaba rahbariyatga topshiradigan rasmiy yakuniy hisobot",
               "Jamoa aniq vazifalarni bajarib tayyor natija chiqaradigan 1-2 haftalik qisqa ish davri",
-              "Kompaniya ofisidagi barcha kompyuterlarni tozalash uchun ajratilgan kun"
+              "Kompaniya ofisidagi barcha ishchi kompyuterlarni changdan tozalash uchun ajratilgan kun"
             ],
             correctAnswer: 2,
             explanation: "Sprintlar katta loyihani kichik, boshqariladigan bo'laklarga ajratib bajarish imkonini beradi."
@@ -847,9 +847,9 @@ Ish jarayonini vizual doska (Board) orqali boshqarish. Asosiy ustunlar: To Do (Q
             question: "Kanban doskasining klassik va eng mashhur 3 ta asosiy ustuni qaysi tartibda bo'ladi?",
             options: [
               "To Do (Rejada) -> In Progress (Jarayonda) -> Done (Bajarildi)",
-              "Start (Boshlash) -> Pause (To'xtatish) -> Stop (Tugatish)",
-              "Easy (Oson) -> Medium (O'rtacha) -> Hard (Qiyin)",
-              "Input (Kirish) -> Cache (Xotira) -> Output (Chiqish)"
+              "Start (Boshlash) -> Pause (To'xtatish) -> Stop (Yakunlandi)",
+              "Easy (Oson vazifa) -> Medium (O'rtacha) -> Hard (Murakkab ish)",
+              "Input (Kirish) -> Cache (Tezkor xotira) -> Output (Natija)"
             ],
             correctAnswer: 0,
             explanation: "To Do, In Progress va Done ustunlari vazifalarning harakatini ko'z bilan yaqqol ko'rish imkonini beradi."
@@ -915,10 +915,10 @@ Yangi avlodning o'ta tezkor, zamonaviy va chiroyli loyiha boshqaruv vositalari.`
             id: "m4l12-q1",
             question: "Jira va Trello kabi boshqaruv tizimlarida \"Backlog\" nima vazifani bajaradi?",
             options: [
-              "Serverda yuzaga kelgan barcha xatoliklar va nosozliklar jurnali",
-              "Foydalanuvchilarning shaxsiy parollari va to'lov ma'lumotlari arxivi",
-              "O'chirilgan kompyuterlar va eskirgan monitorlarning hisob ro'yxati",
-              "Kelajakda bajarilishi rejalashtirilgan barcha g'oya va vazifalar xazinasi"
+              "Serverda yuzaga kelgan barcha texnik xatoliklar va tizimli nosozliklar jurnali",
+              "Foydalanuvchilarning barcha shaxsiy parollari va to'lov ma'lumotlari arxivi",
+              "O'chirilgan eski kompyuterlar va nosoz monitorlarning rasmiy hisob ro'yxati",
+              "Kelajakda bajarilishi rejalashtirilgan barcha g'oya va vazifalar xazinasi ro'yxati"
             ],
             correctAnswer: 3,
             explanation: "Backlog — sprintlarga hali olinmagan vazifalar xazinasi bo'lib, u yerdan eng muhimlari tanlab olinadi."
@@ -927,10 +927,10 @@ Yangi avlodning o'ta tezkor, zamonaviy va chiroyli loyiha boshqaruv vositalari.`
             id: "m4l12-q2",
             question: "Trello platformasining vizual boshqaruv modeli qaysi metodologiyaga asoslangan?",
             options: [
-              "Faqat audio yozuvlar va ovozli xabarlar almashinuvi tizimiga",
-              "Kanban doskalari, tematik ustunlar va vazifa kartochkalari tizimiga",
-              "Murakkab matematik formulalar va jadval hisob-kitoblariga",
-              "Faqat qog'oz hujjatlarni skaner qilib saqlash bazasiga"
+              "Faqat audio yozuvlar va maxfiy ovozli xabarlar almashinuvi tizimiga asoslanadi",
+              "Kanban doskalari, tematik ustunlar va vazifa kartochkalari tizimiga tayanadi",
+              "Murakkab matematik formulalar va buxgalteriya hisob-kitoblariga asoslanadi",
+              "Faqat qog'oz hujjatlarni skaner qilib saqlash arxiv bazasiga asoslanib ishlaydi"
             ],
             correctAnswer: 1,
             explanation: "Trello vizual kartochkalar va ustunlar orqali ish jarayonini o'ta qulay boshqarish imkonini beradi."
@@ -949,6 +949,103 @@ Yangi avlodning o'ta tezkor, zamonaviy va chiroyli loyiha boshqaruv vositalari.`
           }
         ],
         summary: 'Jira va Trello kabi asboblarni bilish — professional IT korporativ dunyosida ishlash uchun zarur bo\'lgan amaliy ko\'nikmadir.'
+      }
+    },
+    {
+      id: 'm4-l13',
+      moduleId: 'module-4',
+      title: 'Sun\'iy Intellekt va Katta Til Modellari (AI, LLM va Prompt Engineering)',
+      description: 'Zamonaviy IT inqilobi: Neyron tarmoqlar qanday o\'rganadi? Transformer arxitekturasi, LLM (GPT, Gemini, Claude), dasturlashda AI vositalaridan unumli foydalanish va samarali Prompt Engineering texnikalari.',
+      duration: '50 daqiqa',
+      difficulty: 'orta',
+      order: 13,
+      icon: 'Sparkles',
+      content: {
+        theory: `Sun'iy intellekt (Artificial Intelligence) bugungi kunda barcha sohalarni tubdan o'zgartirmoqda. Ayniqsa, dasturiy ta'minot yaratishda AI dasturchining o'rnini bosuvchi emas, balki uning ish unumdorligini 3 barobarga oshiruvchi eng kuchli hamkoriga aylandi.
+
+### 🧠 1. Asosiy AI Tushunchalari:
+- **Sun'iy Intellekt (AI)** — inson aqli talab qilinadigan vazifalarni (fikrlash, tushunish, qaror qabul qilish) kompyuterda bajarish sohasi.
+- **Mashinaviy O'rganish (Machine Learning)** — kompyuterga aniq qoidalar yozmasdan, katta hajmdagi ma'lumotlar asosida mustaqil qonuniyatlarni topishni o'rgatish.
+- **Neyron Tarmoqlar (Neural Networks)** — inson miyasi neyronlari faoliyatiga taqlid qiluvchi ko'p qatlamli matematik modellar.
+- **Transformer Arxitekturasi (2017)** — matn ichidagi so'zlarning bir-biriga bog'liqligini (Self-Attention) bir vaqtda tahlil qiluvchi inqilobiy model.
+- **Katta Til Modellari (LLM — Large Language Models: Gemini, GPT, Claude)** — milliardlab kitoblar, maqolalar va kodlar asosida o'qitilgan ulkan modellar. Ular kontekstga qarab navbatdagi eng to'g'ri so'zni (tokenni) ehtimollik bilan bashorat qiladi.
+
+### 🚀 2. Dasturlashda AI vositalari:
+- **GitHub Copilot, Cursor, v0**: Dasturchi yozayotgan kodning davomini tavsiya qiladi, xatoliklarni topadi va takroriy ishlarni bir necha soniyada bajaradi.
+
+### ✍️ 3. Professional Prompt Engineering Qoidalari:
+AIdan eng sifatli javob olish — bu unga qanday savol berish san'atidir:
+1. **Rol bering (Role)**: "Siz 10 yillik tajribaga ega Senior Fullstack dasturchisisiz..."
+2. **Kontekstni tushuntiring (Context)**: "Biz 11-sinf o'quvchilari uchun IT Lab o'quv platformasini quryapmiz..."
+3. **Aniq cheklovlar qo'ying (Constraints)**: "Kodni faqat toza TypeScript va Tailwind CSS bilan yozing, keraksiz kutubxonalardan qoching..."
+4. **Formatni belgilang (Format)**: "Javobni jadval ko'rinishida yoki qadamma-qadam ro'yxatda taqdim eting."
+5. **Chain of Thought (Fikrlash zanjiri)**: "Yechimni birdaniga yozmasdan, avval qaysi bosqichlarda bajarilishini rejalashtiring."
+
+*Eslatma*: AI ba'zan "hallutsinatsiya" (mavjud bo'lmagan ma'lumotni to'qib chiqarish) qilishi mumkin. Shuning uchun professional dasturchi AI yozgan har bir kodni o'z aqli bilan tekshiradi.`,
+        realWorldExample: "Kutubxonachi va tarjimon: LLM butun insoniyat yozgan milliardlab kitoblar va ochiq kodlarni o'qib chiqqan ulkan kutubxonachiga o'xshaydi. Agar unga 'Menga nimadir qiziq narsa yozib ber' desangiz, noaniq umumiy javob olasiz. Ammo '11-sinf o'quvchilari uchun React hooklari haqida qisqa, 3 ta amaliy misolli o'zbekcha qo'llanma ber' deb aniq ko'rsatma bersangiz, professional konspekt tayyorlab beradi.",
+        practicalTask: "O'z loyihangizdagi biror funksiya uchun 4 bosqichli (Rol -> Kontekst -> Cheklov -> Natija formati) professional prompt tuzing va sun'iy intellektdan foydalanib kodni tahlil qildiring.",
+        codeExample: {
+          language: 'javascript',
+          code: `// Sun'iy intellekt modeli bilan API orqali muloqot qilish namunasi
+async function aiMaslahatchi(savol) {
+  const tizimRoli = \`Siz 11-sinf o'quvchilariga dasturlashni tushuntiruvchi muloyim ustozsiz. 
+Har doim qisqa, aniq va amaliy misollar bilan javob bering.\`;
+
+  console.log("Sun'iy intellektga so'rov yuborilmoqda:", savol);
+
+  // Modelga kontekst va savol uzatiladi
+  const sorovHujjat = {
+    model: "gemini-1.5-pro",
+    temperature: 0.2, // Aniq va factual javoblar uchun past harorat
+    prompt: \`\${tizimRoli}\\n\\nO'quvchi savoli: \${savol}\`
+  };
+
+  // Natijada: toza, tuzilgan va tushunarli tushuntirish qaytadi
+  return "AI: React useState — bu komponent ichida o'zgaruvchan holatni saqlash vositasidir.";
+}
+
+aiMaslahatchi("React useState nima?");`,
+          explanation: "Sun'iy intellekt API lariga past harorat (temperature) berilganda model tasodifiy to'qimalardan qochib, eng aniq va ishonchli texnik ma'lumotlarni beradi."
+        },
+        quiz: [
+          {
+            id: 'm4l13-q1',
+            question: "Katta Til Modellari (LLM) ning matn generatsiya qilishdagi asosiy ishlash prinsipi nima?",
+            options: [
+              "Oldindan yozib qo'yilgan barcha javoblarni oddiy qidiruv tizimidan aynan nusxalab berish",
+              "Internetdagi barcha ochiq veb-saytlar dizaynini avtomatik tarzda o'chirib tashlab borish",
+              "Kontekstga tayangan holda navbatdagi eng ehtimolli so'z (token)ni ketma-ket bashorat qilish",
+              "Foydalanuvchi kompyuteridagi barcha shaxsiy fayllarni mutlaqo ruxsatsiz o'rganib chiqish"
+            ],
+            correctAnswer: 2,
+            explanation: "LLM lar ulkan ma'lumotlar asosida kontekstga mos keluvchi keyingi eng ehtimolli tokenlarni matematik bashorat qiladi."
+          },
+          {
+            id: 'm4l13-q2',
+            question: "Prompt Engineering amaliyotida eng yuqori sifatli javob olishning oltin qoidasi qaysi?",
+            options: [
+              "AIdan faqat birgina so'zli noaniq savol so'rab, hech qanday yo'l-yo'riq ko'rsatmaslik",
+              "AIdan aniq rol, kontekst, cheklovlar va kerakli formatni belgilab aniq vazifa so'rash",
+              "Har bir so'rovda barcha dasturlash tillarini aralashtirib tushunarsiz tarzda yozish",
+              "Sun'iy intellektga hech qachon aniq topshiriq bermasdan tasodifiy uzun matn uzatish"
+            ],
+            correctAnswer: 1,
+            explanation: "Aniq rol, kontekst, cheklovlar va kutilayotgan format berilganda sun'iy intellekt eng yuqori darajadagi natijani qaytaradi."
+          },
+          {
+            id: 'm4l13-q3',
+            question: "AI vositalaridan (Copilot, ChatGPT, Gemini) dasturlashda foydalanishning eng to'g'ri odobi nima?",
+            options: [
+              "AI yozgan har qanday kodni hech qachon o'qimasdan to'g'ridan-to'g'ri serverga yuklash yo'li",
+              "Dasturchilikni to'xtatib, kompyuter boshqaruvini butunlay sun'iy intellektga berib qo'yish",
+              "Sun'iy intellektdan faqat kompyuter o'yinlarining yashirin parollarini so'rab vaqt o'tkazish",
+              "AIni aqlli yordamchi deb bilish, ammo uning yozgan kodini doimo insoniy aql bilan tekshirish"
+            ],
+            correctAnswer: 3,
+            explanation: "Sun'iy intellekt ajoyib yordamchi bo'lsa-da, yakuniy sifat, mantiq va xavfsizlik uchun doimo dasturchining o'zi javobgar hisoblanadi."
+          }
+        ],
+        summary: "Sun'iy Intellekt dasturchining o'rnini egallamaydi, ammo AIdan foydalana oladigan mutaxassis boshqalardan 3 barobar unumli ishlaydi. Prompt Engineering — 21-asrning eng muhim intellektual ko'nikmasidir."
       }
     }
   ]

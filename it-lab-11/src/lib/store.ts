@@ -63,13 +63,13 @@ interface AppState {
 }
 
 const MODULE_LESSON_COUNTS: Record<string, number> = {
-  'module-1': 8,
+  'module-1': 9,
   'module-2': 8,
-  'module-3': 8,
-  'module-4': 12,
+  'module-3': 9,
+  'module-4': 13,
 };
 
-const TOTAL_LESSONS = 36;
+const TOTAL_LESSONS = 39;
 
 const INITIAL_REGISTERED_USERS: User[] = [
   {

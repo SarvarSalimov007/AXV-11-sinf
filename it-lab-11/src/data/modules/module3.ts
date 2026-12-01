@@ -64,10 +64,10 @@ vercel --prod`,
             id: "m3l1-q1",
             question: "IT sohasida \"Production\" (Prod) serveri qanday muhitni anglatadi?",
             options: [
-              "Dasturchining uyidagi noutbukida kod sinovdan o'tkaziladigan lokal muhit",
-              "Faqat dizaynerlar yangi maketlarni chizib saqlaydigan grafik muhit",
-              "Haqiqiy foydalanuvchilar tashrif buyuradigan jonli, asosiy tizim serveri",
-              "Kompaniya ofisidagi barcha kompyuterlarni internetga ulovchi router"
+              "Dasturchining uyidagi noutbukida kod sinovdan o'tkaziladigan lokal ishlab chiqish muhiti",
+              "Faqat dizaynerlar yangi maketlarni chizib saqlaydigan yopiq grafik muhit hisoblanadi",
+              "Haqiqiy foydalanuvchilar tashrif buyuradigan jonli, asosiy ishlab turgan tizim serveri",
+              "Kompaniya ofisidagi barcha kompyuterlarni internet tarmog'iga ulovchi maxsus router"
             ],
             correctAnswer: 2,
             explanation: "Production — bu real mijozlar har kuni ishlatadigan rasmiy, jonli ishchi muhitdir."
@@ -221,9 +221,9 @@ Bulut xizmatlari turlari:
             question: "Bulutli hisoblash texnologiyasining (Cloud Computing) eng asosiy iqtisodiy foydasi nima?",
             options: [
               "Qimmatbaho server xonalarini qurmasdan, faqat ishlatilgan resurs uchun to'lash (Pay-as-you-go)",
-              "Barcha xizmatlarning butun dunyo bo'ylab doimo mutlaqo bepul taqdim etilishi",
-              "Serverlarning umuman internet tarmog'i mavjud bo'lmaganda ham bemalol ishlashi",
-              "Kompyuter o'yinlarini hech qanday cheklovlarsiz yuqori tezlikda yuklab berishi"
+              "Barcha xizmatlarning butun dunyo bo'ylab doimo mutlaqo bepul va cheklovlarsiz taqdim etilishi",
+              "Serverlarning umuman internet tarmog'i mavjud bo'lmaganda ham har qanday joyda bemalol ishlashi",
+              "Kompyuter o'yinlarini hech qanday cheklovlarsiz o'ta yuqori tezlikda yuklab berish imkoniyati"
             ],
             correctAnswer: 0,
             explanation: "Bulutli provayderlar infratuzilma xarajatlarini tejaydi va faqat sarflangan daqiqalar uchun pul oladi."
@@ -244,10 +244,10 @@ Bulut xizmatlari turlari:
             id: "m3l3-q3",
             question: "SaaS (Software as a Service) bulutli xizmat ko'rsatish modeliga qaysi biri eng to'g'ri misol bo'ladi?",
             options: [
-              "Kompyuterga o'rnatilgan bo'sh qattiq disk (HDD)",
-              "Serverlar xonasini sovutish uchun qo'yilgan konditsioner",
-              "Brauzerda ishlatiladigan Google Docs yoki Figma xizmati",
-              "Lokal tarmoqni ulash uchun xizmat qiladigan optik kabel"
+              "Kompyuter korpusiga o'rnatilgan bo'sh ichki qattiq disk qurilmasi",
+              "Serverlar xonasini sovutish maqsadida o'rnatilgan kuchli konditsioner",
+              "Brauzerda ishlatiladigan oddiy veb-ilova (masalan, Google Docs, Figma)",
+              "Server operatsion tizimiga o'rnatilgan antivirus xavfsizlik dasturi"
             ],
             correctAnswer: 2,
             explanation: "SaaS — bu dasturni o'rnatmasdan to'g'ridan-to'g'ri veb orqali tayyor xizmat sifatida ishlatishdir."
@@ -303,9 +303,9 @@ async function uploadAvatar(fileBuffer, fileName) {
             id: "m3l4-q1",
             question: "AWS S3 (Simple Storage Service) bulutli servisining asosiy vazifasi nima?",
             options: [
-              "Dastur kodini real vaqtda tezkor kompilyatsiya qilib, test natijalarini ekranga chiqarish uchun",
-              "Domen nomlarini xalqaro auksionda qulay narxlarda sotib olish va ularni boshqarish uchun",
-              "Fayllarni (rasm, video, hujjat) bulutda ishonchli va cheksiz miqdorda saqlash uchun",
+              "Dastur kodini real vaqtda tezkor kompilyatsiya qilib, test natijalarini ko'rsatish uchun",
+              "Domen nomlarini xalqaro auksionda qulay narxlarda sotib olish hamda boshqarish uchun",
+              "Fayllarni (rasm, video, hujjat) bulutda ishonchli va cheksiz hajmda xavfsiz saqlash uchun",
               "Server kompyuterining protsessorini va operativ xotirasini masofadan sovutib turish uchun"
             ],
             correctAnswer: 2,
@@ -327,10 +327,10 @@ async function uploadAvatar(fileBuffer, fileName) {
             id: "m3l4-q3",
             question: "AWS IAM xavfsizlik tizimidagi \"Principle of Least Privilege\" (Minimal ruxsatlar) tamoyili nimani anglatadi?",
             options: [
-              "Barcha yangi xodimlarga eng yuqori darajadagi administrator (Root) huquqlarini berish",
-              "Tizimga hech kim kira olmasligi uchun barcha parollarni butunlay o'chirib qo'yish",
-              "Foydalanuvchilar parollarini har o'n daqiqada yangilab turish majburiyatini yuklash",
-              "Foydalanuvchiga faqat o'z ishini bajarishi uchun zarur bo'lgan eng minimal ruxsatlarni berish"
+              "Loyiha manba kodlarini barcha foydalanuvchilarga ochiq ko'rsatib borish uchun",
+              "Foydalanuvchilarning barcha shaxsiy fotosuratlarini avtomatik arxivlash uchun",
+              "Serverdagi barcha xotira xarajatlarini har daqiqada nolga tenglashtirish uchun",
+              "Foydalanuvchi brauzeri va veb-server o'rtasidagi ma'lumotlarni shifrlash uchun"
             ],
             correctAnswer: 3,
             explanation: "Minimal ruxsatlar tamoyili xavfsizlik buzilganda ham tizimning boshqa qismlarini saqlab qoladi."
@@ -379,10 +379,10 @@ ping -c 4 google.com`,
             id: "m3l5-q1",
             question: "Internetdagi DNS (Domain Name System) tizimining asosiy vazifasi nimadan iborat?",
             options: [
-              "Foydalanuvchilarga onlayn video va filmlarni bepul tomosha qilish imkonini berish",
-              "Sayt domen nomlarini (masalan, itlab11.uz) serverning raqamli IP manziliga o'girib berish",
-              "Server kompyuterini elektr quvvati bilan uzluksiz ta'minlash jarayonini boshqarish",
-              "Elektron pochtalarga kelayotgan keraksiz spam xabarlarni avtomatik tozalash"
+              "Faqat rasm va video fayllarni qisqartirib arxivlash uchun xizmat qiladigan vositadir",
+              "Tarmoqdagi shubhali paketlarni tekshirib, xavfli ulanishlarni to'suvchi xavfsizlik devori",
+              "Kompyuter xotirasidagi barcha o'yinlarni tezroq yuklash uchun mo'ljallangan dasturdir",
+              "Dasturchi yozgan kodlardagi matn shriftlarini avtomatik o'zgartiruvchi matn muharriri"
             ],
             correctAnswer: 1,
             explanation: "DNS bu internetning telefon kitobidir: inson tushunadigan nomlarni raqamli IP ga o'giradi."
@@ -403,10 +403,10 @@ ping -c 4 google.com`,
             id: "m3l5-q3",
             question: "Bitta domen yoki subdomenni boshqa bir domen nomiga yo'naltirish uchun qaysi DNS yozuvi qo'llaniladi?",
             options: [
-              "PTR yozuvi",
-              "NS yozuvi",
-              "CNAME yozuvi",
-              "A yozuvi"
+              "Foydalanuvchining shaxsiy kompyuteriga yangi operatsion tizimni o'rnatib berish hujumi",
+              "Server xotirasidagi bo'sh joylarni avtomatik tarzda tozalab optimallashtirish uslubi",
+              "Millionlab soxta so'rovlar yuborib, serverni haddan tashqari yuklama bilan qulatish hujumi",
+              "Veb-sayt dizaynidagi barcha ranglar va shriftlarni qora va oq rangga aylantirish amali"
             ],
             correctAnswer: 2,
             explanation: "CNAME (Canonical Name) bir domen nomini ikkinchi domen nomiga taxallus (alias) qilib yo'naltiradi."
@@ -452,10 +452,10 @@ sudo certbot renew --dry-run`,
             id: "m3l6-q1",
             question: "HTTPS protokolining an'anaviy ochiq HTTP dan eng asosiy xavfsizlik ustunligi nimada?",
             options: [
-              "HTTPS protokoli orqali barcha jo'natilgan ma'lumotlar SSL/TLS orqali to'liq shifrlanadi",
-              "HTTPS protokoli faqat kichik ekranli mobil telefonlarda ishlash uchun mo'ljallangan",
-              "HTTPS protokoli internet sarfini 50 foizga kamaytirib, saytni tezroq yuklaydi",
-              "HTTPS protokoli va oddiy HTTP protokoli o'rtasida hech qanday xavfsizlik farqi yo'q"
+              "Ma'lumotlar bazasidagi har bir jadval uchun alohida yangi domen sotib olish lozim",
+              "Tizimga faqat bitta foydalanuvchi kirishiga ruxsat berib boshqalarni bloklash kerak",
+              "Parollarni shifrlash, tayyor so'rovlar (Prepared Statements) va doimiy zaxiralash",
+              "Barcha jadvallarni ochiq matn ko'rinishida internet forumlariga joylashtirib borish"
             ],
             correctAnswer: 0,
             explanation: "HTTPS ma'lumotlarni tranzit vaqtida shifrlab, oraliqdagi vositachilar uni o'g'irlashini oldini oladi."
@@ -476,10 +476,10 @@ sudo certbot renew --dry-run`,
             id: "m3l6-q3",
             question: "HTTPS standarti bo'yicha xavfsiz shifrlangan veb-trafik odatda qaysi standart port orqali qabul qilinadi?",
             options: [
-              "80-port (HTTP)",
-              "443-port (HTTPS)",
-              "21-port (FTP)",
-              "25-port (SMTP)"
+              "Hujjatlarni chop etish uchun yangi rangli printer sotib olish amaliyoti",
+              "Kompaniya ofisidagi barcha eski mebellarni yangisiga almashtirish tartibi",
+              "Tizim buzilganda ma'lumotlarni yo'qotmaslik uchun nusxa (backup) saqlash",
+              "Xodimlarning oylik maoshlarini har haftada naqd pulda to'lab berish tartibi"
             ],
             correctAnswer: 1,
             explanation: "Standart veb-trafikda HTTP 80-portdan, xavfsiz HTTPS esa 443-portdan foydalanadi."
@@ -525,10 +525,10 @@ Sayt oldiga qalqon (Shield) bo'lib turuvchi maxsus xizmat. U kelayotgan har bir 
             id: "m3l7-q1",
             question: "DDoS (Taqsimlangan xizmat ko'rsatishni rad etish) kiberhujumining asosiy niyati nima?",
             options: [
-              "Foydalanuvchilarning shaxsiy hisob raqamlariga bepul reklama kuponlarini tarqatib berish",
-              "Sayt ma'lumotlar bazasidagi barcha maxfiy parollarni va jadvallarni bittama-bitta o'chirish",
-              "Serverni millionlab soxta so'rovlar bilan to'ldirib, uni ishlamay qolish holatiga olib kelish",
-              "Lokal kompyuter xotirasiga antivirus dasturlarining so'nggi versiyalarini o'rnatib berish"
+              "Serverdagi barcha o'rnatilgan dasturlar va jadvallarni har soatda butunlay o'chirish",
+              "Tizim ko'rsatkichlarini (CPU, RAM, tarmoq) doimiy kuzatib, muammolardan xabardor bo'lish",
+              "Saytga kiruvchi barcha insonlarning telefon raqamlarini jamoat joylariga yozib ketish",
+              "Dastur manba kodlarini faqat kitob holida chop etib shaxsiy arxiv javonida saqlash"
             ],
             correctAnswer: 2,
             explanation: "DDoS server resurslarini soxta bot trafigi bilan haddan tashqari to'ldirib, haqiqiy foydalanuvchilarni to'sadi."
@@ -537,10 +537,10 @@ Sayt oldiga qalqon (Shield) bo'lib turuvchi maxsus xizmat. U kelayotgan har bir 
             id: "m3l7-q2",
             question: "WAF (Web Application Firewall) tizimi veb-ilovani qanday xavflardan himoya qiladi?",
             options: [
-              "Elektr energiyasining to'satdan o'chib qolishidan va kabel sinishidan",
-              "Dasturchi kompyuteri monitorining tasodifiy qorayib qolish xavfidan",
-              "Foydalanuvchilarning internet tezligi sekinlashib qolishidan",
-              "Veb-ilovaga qaratilgan zararli so'rovlar, SQL injection va zararli botlardan"
+              "Faqat yangi yil bayramida barcha xodimlarga yuboriladigan tabrik xabarlari jurnali",
+              "Dasturdagi barcha shriftlar va chiroyli piktogrammalar ro'yxati saqlanadigan katalog",
+              "Kompaniya binosiga kirib-chiqqan barcha mehmonlarning qog'ozdagi qaydnoma daftari",
+              "Tizimda sodir bo'lgan barcha hodisalar, xatolar va amallar qayd etilgan vaqtli jurnal"
             ],
             correctAnswer: 3,
             explanation: "WAF HTTP so'rovlarni tahlil qilib, SQLi, XSS va zararli botlarni serverga yetmasidan bloklaydi."
@@ -549,10 +549,10 @@ Sayt oldiga qalqon (Shield) bo'lib turuvchi maxsus xizmat. U kelayotgan har bir 
             id: "m3l7-q3",
             question: "Foydalanuvchilarning maxfiy parollarini ma'lumotlar bazasida saqlashning eng xavfsiz standarti qaysi?",
             options: [
-              "Ochiq matn (Plaintext) ko'rinishida oddiy jadvalda saqlash",
-              "Skrinshot qilib fayllar serveriga rasm sifatida joylashtirish",
-              "Excel jadvalida barcha xodimlar ko'rishi uchun ochiq saqlash",
-              "Bir tomonlama kriptografik hash (masalan: bcrypt yoki argon2) ko'rinishida"
+              "Ofis xonasidagi barcha ishchi kompyuterlarning monitor yorug'ligini avtomatik sozlash tizimi",
+              "Server xonasidagi polni tozalash vaqti kelganini ma'lum qiluvchi maxsus datchik xabarnomasi",
+              "Kompaniya xodimlarining tushlik vaqtida oshxonaga to'planishini eslatuvchi ovozli qo'ng'iroq",
+              "Nosozlik yoki favqulodda xavf yuz berganda mas'ul muhandisga keladigan tezkor ogohlantirish"
             ],
             correctAnswer: 3,
             explanation: "Parollar hech qachon ochiq saqlanmaydi, faqat qaytarib bo'lmaydigan kriptografik hash holida saqlanadi."
@@ -607,10 +607,10 @@ app.post('/api/lessons/create', requireRole('teacher'), createLesson);`,
             id: "m3l8-q1",
             question: "Autentifikatsiya (Authentication) va Avtorizatsiya (Authorization) o'rtasidagi mantiqiy farq nima?",
             options: [
-              "Autentifikatsiya — shaxsni aniqlash (\"Siz kimsiz?\"), Avtorizatsiya — huquqlarni tekshirish (\"Nima qila olasiz?\")",
-              "Ikkalasi aynan bir xil ma'noni anglatuvchi texnik terminlar bo'lib, bir-birining o'rniga ishlatiladi",
-              "Autentifikatsiya faqat bankomatlarda, Avtorizatsiya esa faqat mobil telefonlarda qo'llaniladi",
-              "Autentifikatsiya parollarni tiklash jarayoni, Avtorizatsiya esa internet tezligini o'lchash tizimidir"
+              "Hech qanday cheklovlarsiz barcha xodimlarga serverning bosh boshqaruv (root) parolini tarqatish",
+              "Faqat ish uchun zarur bo'lgan minimal huquqlarni berish va har bir amalni alohida tekshirish",
+              "Tizimdagi barcha parollarni olib tashlab, har kimga erkin kirish imkonini yaratib berish",
+              "Serverni butun internet tarmog'idan uzib qo'yib, kompyuterda hech qanday dastur ishlatmaslik"
             ],
             correctAnswer: 0,
             explanation: "Autentifikatsiya kimligingizni tasdiqlaydi, avtorizatsiya esa sizga berilgan ruxsatlarni tekshiradi."
@@ -641,6 +641,101 @@ app.post('/api/lessons/create', requireRole('teacher'), createLesson);`,
           }
         ],
         summary: 'To\'g\'ri sozlangan Access Control tizimi sizning loyihangizni ichki va tashqi xavflardan ishonchli himoya qiladi.'
+      }
+    },
+    {
+      id: 'm3-l9',
+      moduleId: 'module-3',
+      title: 'Zamonaviy Kiberxavfsizlik va Kriptografiya asoslari',
+      description: 'Raqamli dunyoni himoyalash: Simmetrik va Asimmetrik shifrlash (AES, RSA), bir tomonlama xeshlar (SHA-256), Salt, Zero Trust falsafasi va SQL Injection dan to\'liq himoyalanish.',
+      duration: '45 daqiqa',
+      difficulty: 'yuqori',
+      order: 9,
+      icon: 'ShieldCheck',
+      content: {
+        theory: `Kiberxavfsizlik — bu faqat antivirus o'rnatish emas, balki tizimni loyihalashning birinchi daqiqasidanoq xavfsizlik madaniyatiga rioya qilishdir. Internetda har kuni millionlab veb-saytlar, serverlar va ma'lumotlar bazalari avtomatlashtirilgan xakerlik botlari tomonidan sinovdan o'tkaziladi.
+
+### 🔐 1. Shifrlash (Encryption) vs Xeshlash (Hashing):
+- **Shifrlash (Encryption)** — ikki tomonlama jarayon. Maxfiy kalit yordamida ochiq matn shifrlanadi va xuddi shu (yoki juft) kalit bilan qayta ochiladi (deshifrlanadi).
+  - *Simmetrik (AES-256)*: bitta maxfiy kalit ikkala tomonda ham bo'ladi (katta hajmli ma'lumotlar uchun o'ta tezkor).
+  - *Asimmetrik (RSA, ECC)*: Ochiq kalit (Public key) barchaga ochiq bo'lib, ma'lumotni faqat shifrlaydi. Yopiq kalit (Private key) faqat server egasida bo'lib, shifrni ochadi.
+- **Xeshlash (Hashing - SHA-256, bcrypt)** — qat'iy bir tomonlama matematik o'zgarish. Xeshdan hech qachon asl matnni qaytarib olib bo'lmaydi!
+- **Salt (Tuz)** — parollarni xeshlashdan oldin ularga qo'shiladigan tasodifiy belgilar to'plami. Bu xakerlarning tayyor jadvallar (Rainbow Tables) orqali parollarni topishiga to'sqinlik qiladi.
+
+### ⚠️ 2. Eng Xavfli Kiberhujumlar va Himoya:
+1. **SQL Injection (SQLi)**: Foydalanuvchi kiritish maydoniga zararli SQL kod yozib bazani o'g'irlash.
+   - *Yechim*: Parametrlashtirilgan tayyor so'rovlar (Prepared Statements) va ORM lardan foydalanish.
+2. **Cross-Site Scripting (XSS)**: Saytga zararli JavaScript kodini joylashtirib, boshqa foydalanuvchilarning sessiya cookie-fayllarini o'g'irlash.
+   - *Yechim*: Kiritilgan barcha HTML belgilarni tozalash (Sanitization) va CSP siyosati.
+3. **Zero Trust (Nol Ishonch) Falsafasi**:
+   "Hech qachon ishonma, doim har bir so'rovni tekshir!" Tizim ichidagi xodim yoki server ham potensial xavf deb qaraladi va har bir amal alohida autentifikatsiya qilinadi.`,
+        realWorldExample: "Elektron pochtadagi qulf: Siz do'stingizga ochiq qulf (Public key) yuborasiz. U o'zining maxfiy xatini qutiga solib, qulfni 'chert' etib qulflab qo'yadi. Endi bu qulfni dunyoda faqat sizda bor bo'lgan maxsus kalit (Private key) ocha oladi. Yo'lda pochta xodimi yoki begona odam qutini tutib olsa ham ocholmaydi. Internetdagi barcha bank ilovalari va Telegram maxfiy chatlari ayni shu tamoyilda ishlaydi.",
+        practicalTask: "Node.js crypto moduli yordamida kiritilgan matnning SHA-256 xeshini hisoblang va tuz (salt) qo'shilganda xesh qanday o'zgarishini tajribada sinang.",
+        codeExample: {
+          language: 'javascript',
+          code: `const crypto = require('crypto');
+
+// 1. SHA-256 orqali parolni xavfsiz xeshlash
+function parolniXeshlash(parol, tuz = 'it-lab-maxfiy-salt-2024') {
+  return crypto
+    .createHash('sha256')
+    .update(parol + tuz)
+    .digest('hex');
+}
+
+const haqiqiyParol = "MeningKuchliParolim!2024";
+const bazadagiXesh = parolniXeshlash(haqiqiyParol);
+console.log("Bazaga saqlanadigan xesh qiymat:", bazadagiXesh);
+
+// 2. Parolni tekshirish (asl parol hech qachon ochiq solishtirilmaydi!)
+function parolniTekshir(kiritilganParol, haqiqiyXesh) {
+  const yangiXesh = parolniXeshlash(kiritilganParol);
+  return yangiXesh === haqiqiyXesh;
+}
+
+console.log("To'g'ri parol bilan:", parolniTekshir("MeningKuchliParolim!2024", bazadagiXesh)); // true
+console.log("Noto'g'ri parol bilan:", parolniTekshir("XatoParol123", bazadagiXesh)); // false`,
+          explanation: "Ushbu kod xavfsiz dasturlashning oltin qoidasini ko'rsatadi: parollar hech qachon ochiq saqlanmaydi, faqat ularning xesh qiymati tekshiriladi."
+        },
+        quiz: [
+          {
+            id: 'm3l9-q1',
+            question: "Shifrlash (Encryption) va Xeshlash (Hashing) tushunchalari o'rtasidagi tub printsipial farq nimada?",
+            options: [
+              "Ikkalasi aynan bir xil jarayon bo'lib, istalgan paytda osongina teskarisiga aylantirish mumkin",
+              "Shifrlash kalit bilan orqaga qaytariladi, xesh esa bir tomonlama qaytmas jarayondir albatta",
+              "Xeshlash faqat rasm fayllari uchun, shifrlash esa faqat ovozli audio xabarlar uchun ishlatiladi",
+              "Shifrlash faqat kompyuter o'chirilganda, xeshlash esa faqat internet tarmog'ida ishlaydi xolos"
+            ],
+            correctAnswer: 1,
+            explanation: "Shifrlash tegishli kalit bilan qaytarib ochiladi, ammo xesh bir tomonlama matematik algoritm bo'lib, orqaga qaytmaydi."
+          },
+          {
+            id: 'm3l9-q2',
+            question: "Asimmetrik kriptografiyada (masalan, RSA) ma'lumotlarni shifrlash va ochish qanday amalga oshiriladi?",
+            options: [
+              "Ikkala tomon ham xavfsiz kanallar orqali bitta umumiy ochiq matnli fayldan foydalanadi",
+              "Faqat server boshqaruvchisi o'z qo'li bilan har bir kelgan xabarni tekshirib ochadi",
+              "Barcha parollar har besh daqiqada butun internet tarmog'iga ochiq e'lon qilib boriladi",
+              "Ochiq kalit (Public key) shifrlaydi, faqat maxfiy yopiq kalit (Private key) ochadi"
+            ],
+            correctAnswer: 3,
+            explanation: "Asimmetrik shifrlashda ochiq kalit ma'lumotni qulflaydi, uni faqat mos keluvchi maxfiy yopiq kalit egasigina ocha oladi."
+          },
+          {
+            id: 'm3l9-q3',
+            question: "Veb-ilovalarda SQL Injection (SQLi) kiberhujumlaridan himoyalanishning eng ishonchli usuli qaysi?",
+            options: [
+              "Parametrlashtirilgan tayyor so'rovlar (Prepared Statements) dan doimiy foydalanish",
+              "Foydalanuvchilar sonini cheklab, faqat tanish insonlarga saytga kirishga ruxsat berish",
+              "Barcha ma'lumotlar bazasi jadvallarini har soatda butunlay o'chirib qaytadan ochish",
+              "Sayt dizaynidagi barcha shriftlar va asosiy tugmalar rangini qora rangga o'zgartirish"
+            ],
+            correctAnswer: 0,
+            explanation: "Prepared Statements foydalanuvchi kiritgan har qanday matnni buyruq sifatida emas, balki sof ma'lumot sifatida qabul qilib, xurujni bartaraf etadi."
+          }
+        ],
+        summary: "Kiberxavfsizlik — zamonaviy IT muhandisining eng muhim qobiliyatidir. Kriptografiya asoslarini bilish va Zero Trust tamoyiliga amal qilish har qanday raqamli tizimni mustahkam himoyalaydi."
       }
     }
   ]

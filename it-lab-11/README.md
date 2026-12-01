@@ -14,7 +14,7 @@
 
 **11-sinf o‘quvchilari uchun dasturiy ta’minot muhandisligi, DevOps, Docker, Cloud texnologiyalari va Startap ekotizimini noldan boshlab amaliy loyihalar orqali o‘rgatuvchi zamonaviy EdTech platformasi.**
 
-[🌐 Jonli Saytni Ochish](https://axv-11-sinf-project.vercel.app/) • [📚 O‘quv Dasturi](#-o‘quv-kursi-strukturasi-36-ta-dars) • [💻 Kod Muharriri](#-interaktiv-kod-muharriri--terminal) • [🛠 O‘rnatish](#-loyihani-lokal-ishga-tushirish)
+[🌐 Jonli Saytni Ochish](https://axv-11-sinf-project.vercel.app/) • [📚 O‘quv Dasturi](#-o‘quv-kursi-strukturasi-39-ta-dars) • [💻 Kod Muharriri](#-interaktiv-kod-muharriri--terminal) • [🛠 O‘rnatish](#-loyihani-lokal-ishga-tushirish)
 
 ---
 
@@ -49,7 +49,7 @@ Platforma Vercel bulutli serverlariga to‘liq joylashtirilgan va jonli ishlamoq
 
 ---
 
-## 📚 O‘quv Kursi Strukturasi (36 ta dars)
+## 📚 O‘quv Kursi Strukturasi (39 ta dars)
 
 Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 
