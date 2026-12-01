@@ -472,6 +472,7 @@ function vazifaQosh() {
 };
 
 export default function CodeEditorPage() {
+  const { customEditorSnippet, setCustomEditorSnippet } = useAppStore();
   const [selectedTemplate, setSelectedTemplate] = useState('default');
   const [activeCodeTab, setActiveCodeTab] = useState<'html' | 'css' | 'js'>('html');
   const [activeRightTab, setActiveRightTab] = useState<'preview' | 'terminal' | 'split'>('split');
@@ -496,6 +497,40 @@ export default function CodeEditorPage() {
   const [terminalInput, setTerminalInput] = useState('');
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const terminalLogsContainerRef = useRef<HTMLDivElement>(null);
+
+  // Load lesson code snippet if routed from a lesson
+  useEffect(() => {
+    if (!customEditorSnippet) return;
+    const { title, code, language } = customEditorSnippet;
+    const lang = language.toLowerCase();
+
+    if (lang === 'javascript' || lang === 'js') {
+      setHtmlCode(`<div class="card">\n  <div class="badge">${title}</div>\n  <h2>JavaScript Amaliyot</h2>\n  <p>Natijalarni o'ng tarafdagi Terminal panelida kuzating.</p>\n</div>`);
+      setJsCode(code);
+      setActiveCodeTab('js');
+    } else if (lang === 'html') {
+      setHtmlCode(code);
+      setActiveCodeTab('html');
+    } else if (lang === 'css') {
+      setCssCode(code);
+      setActiveCodeTab('css');
+    } else {
+      setHtmlCode(`<div class="card">\n  <div class="badge">${title} (${language.toUpperCase()})</div>\n  <pre style="text-align:left;background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:12px;">${code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>\n</div>`);
+      setJsCode(`console.info("${title} darsidan ${language.toUpperCase()} namunasi yuklandi!");`);
+      setActiveCodeTab('html');
+    }
+
+    setLogs((prev) => [
+      ...prev,
+      {
+        id: 'snippet-' + Date.now(),
+        type: 'info',
+        message: `Darsdan kod yuklandi: ${title} (${language})`,
+        time: new Date().toLocaleTimeString(),
+      },
+    ]);
+    setCustomEditorSnippet(null);
+  }, [customEditorSnippet, setCustomEditorSnippet]);
 
   // Listen for console messages from iframe sandbox
   useEffect(() => {

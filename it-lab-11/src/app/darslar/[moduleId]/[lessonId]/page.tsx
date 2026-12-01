@@ -1,13 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, useRouter, notFound } from 'next/navigation';
 import {
   BookOpen, Lightbulb, Code2, CheckCircle2, FileText,
   ChevronLeft, ChevronRight, Clock, Award, Play,
   Copy, Check, ArrowRight, HelpCircle, AlertCircle, RefreshCw,
-  Sparkles, CheckSquare, ExternalLink
+  Sparkles, CheckSquare, ExternalLink, Bookmark, StickyNote
 } from 'lucide-react';
 import { getLessonById, getModuleById } from '@/data/courses';
 import { useAppStore } from '@/lib/store';
@@ -18,6 +18,7 @@ import { AuthModal } from '@/components/ui/AuthModal';
 
 export default function LessonPage() {
   const params = useParams();
+  const router = useRouter();
   const moduleId = params?.moduleId as string;
   const lessonId = params?.lessonId as string;
 
@@ -27,7 +28,13 @@ export default function LessonPage() {
   }
 
   const { module, lesson } = data;
-  const { updateProgress, getLessonProgress, addScore, addBadge } = useAppStore();
+  const {
+    updateProgress, getLessonProgress, addScore, addBadge,
+    bookmarks, toggleBookmark, lessonNotes, setLessonNote, setCustomEditorSnippet
+  } = useAppStore();
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const [activeTab, setActiveTab] = useState<'nazariya' | 'hayotiy' | 'amaliyot' | 'test' | 'xulosa'>('nazariya');
 
@@ -36,6 +43,19 @@ export default function LessonPage() {
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [lessonFinished, setLessonFinished] = useState(false);
+
+  const isBookmarked = mounted && bookmarks.includes(lesson.id);
+  const currentNote = mounted ? (lessonNotes[lesson.id] || '') : '';
+
+  const handleOpenInEditor = () => {
+    if (!lesson.content.codeExample) return;
+    setCustomEditorSnippet({
+      title: lesson.title,
+      code: lesson.content.codeExample.code,
+      language: lesson.content.codeExample.language,
+    });
+    router.push('/code-editor');
+  };
 
   const lessonProgress = getLessonProgress(lesson.id);
   const isCompleted = lessonProgress?.completed;
@@ -130,6 +150,20 @@ export default function LessonPage() {
           </div>
 
           <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
+            <button
+              onClick={() => toggleBookmark(lesson.id)}
+              title={isBookmarked ? "Xatcho'pdan olib tashlash" : "Darsni saqlab qo'yish"}
+              className={cn(
+                'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold transition-all border cursor-pointer',
+                isBookmarked
+                  ? 'bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-900/40 dark:border-amber-700 dark:text-amber-300'
+                  : 'bg-slate-100 border-slate-200 text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 hover:border-amber-300'
+              )}
+            >
+              <Bookmark className={cn('w-3.5 h-3.5', isBookmarked && 'fill-current')} />
+              <span className="hidden sm:inline">{isBookmarked ? 'Saqlangan' : 'Saqlash'}</span>
+            </button>
+
             {isCompleted ? (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -359,26 +393,35 @@ export default function LessonPage() {
               {/* Code Example (if available) */}
               {lesson.content.codeExample && (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
                     <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                       Til: {lesson.content.codeExample.language}
                     </span>
-                    <button
-                      onClick={() => handleCopyCode(lesson.content.codeExample!.code)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all"
-                    >
-                      {copiedCode ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
-                          Nusxalandi!
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Kodni nusxalash
-                        </>
-                      )}
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={handleOpenInEditor}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                      >
+                        <Play className="w-3.5 h-3.5" />
+                        Muharrirda sinash
+                      </button>
+                      <button
+                        onClick={() => handleCopyCode(lesson.content.codeExample!.code)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all cursor-pointer"
+                      >
+                        {copiedCode ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-500" />
+                            Nusxalandi!
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            Kodni nusxalash
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="rounded-2xl bg-slate-950 text-slate-100 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-slate-800 shadow-inner">
@@ -730,6 +773,28 @@ export default function LessonPage() {
                 <Code2 className="w-4 h-4" />
                 Interaktiv Kod Muharriri
               </Link>
+            </div>
+
+            {/* Shaxsiy konspekt / Note */}
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                  <StickyNote className="w-3.5 h-3.5 text-amber-500" />
+                  Shaxsiy konspekt:
+                </label>
+                {currentNote.trim().length > 0 && (
+                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    Saqlandi
+                  </span>
+                )}
+              </div>
+              <textarea
+                rows={4}
+                value={currentNote}
+                onChange={(e) => setLessonNote(lesson.id, e.target.value)}
+                placeholder="Dars bo'yicha muhim eslatmalaringizni yozing (avtomatik saqlanadi)..."
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-2.5 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+              />
             </div>
           </div>
         </aside>

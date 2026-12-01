@@ -34,6 +34,23 @@ export interface AuthResult {
   user?: User;
 }
 
+export interface ExamResult {
+  id: string;
+  mode: 'blitz' | 'module' | 'final';
+  title: string;
+  score: number;
+  correctCount: number;
+  totalCount: number;
+  durationSec: number;
+  date: string;
+}
+
+export interface EditorSnippet {
+  title: string;
+  code: string;
+  language: string;
+}
+
 interface AppState {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
@@ -56,6 +73,14 @@ interface AppState {
   addScore: (points: number) => void;
   badges: string[];
   addBadge: (badge: string) => void;
+  bookmarks: string[];
+  toggleBookmark: (lessonId: string) => void;
+  lessonNotes: Record<string, string>;
+  setLessonNote: (lessonId: string, note: string) => void;
+  examHistory: ExamResult[];
+  addExamResult: (result: ExamResult) => void;
+  customEditorSnippet: EditorSnippet | null;
+  setCustomEditorSnippet: (snippet: EditorSnippet | null) => void;
   activeLessonId: string | null;
   setActiveLessonId: (id: string | null) => void;
   showAuthModal: boolean;
@@ -272,6 +297,36 @@ export const useAppStore = create<AppState>()(
             ? state.badges
             : [...state.badges, badge],
         })),
+
+      // Bookmarks (Xatcho'plar)
+      bookmarks: [],
+      toggleBookmark: (lessonId) =>
+        set((state) => ({
+          bookmarks: state.bookmarks.includes(lessonId)
+            ? state.bookmarks.filter((id) => id !== lessonId)
+            : [...state.bookmarks, lessonId],
+        })),
+
+      // Personal Lesson Notes (Shaxsiy konspektlar)
+      lessonNotes: {},
+      setLessonNote: (lessonId, note) =>
+        set((state) => ({
+          lessonNotes: {
+            ...state.lessonNotes,
+            [lessonId]: note,
+          },
+        })),
+
+      // Exam History (Bilim Sinovi natijalari)
+      examHistory: [],
+      addExamResult: (result) =>
+        set((state) => ({
+          examHistory: [result, ...state.examHistory].slice(0, 20),
+        })),
+
+      // Custom Editor Snippet handoff from Lessons
+      customEditorSnippet: null,
+      setCustomEditorSnippet: (snippet) => set({ customEditorSnippet: snippet }),
 
       // Active lesson
       activeLessonId: null,

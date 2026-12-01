@@ -30,6 +30,13 @@ Platforma Vercel bulutli serverlariga to‘liq joylashtirilgan va jonli ishlamoq
 ## 🌟 Asosiy Imkoniyatlar (Features)
 
 - **70% Amaliyot, 30% Nazariya**: Barcha mavzular murakkab formulalarsiz, hayotiy misollar, animatsion diagrammalar va real kodlar bilan tushuntiriladi.
+- **🏆 Bilim Sinovi & Flashcard Arena (`/sinov`)**:
+  - **Tezkor Blitz (10 savol, 5 daqiqa)**, **Modul nazorati**, **11-sinf Yakuniy Imtihoni (20 savol, 15 daqiqa)** va barcha **39 ta dars** bo‘yicha **Interaktiv Flashcardlar**.
+  - Barcha 117 ta savol bo‘yicha batafsil izohli tahlil va maxsus nishonlar (*Blitz g‘olibi*, *Imtihon a’lochisi*).
+- **🔍 Global Tezkor Qidiruv (`Ctrl + K`)**:
+  - Barcha darslar, sahifalar va Git/Docker/SQL/Linux/Kiberxavfsizlik buyruqlarini istalgan sahifadan bir tugma bilan izlash va nusxalash.
+- **📝 Xatcho‘plar va Shaxsiy Konspektlar**:
+  - Har bir darsni saqlab qo‘yish, shaxsiy konspekt yozish va darsdagi kod namunalarini bir tugma bilan **Kod Muharririda sinash**.
 - **Interaktiv Kod Muharriri (Monaco Editor)**: Sayt ichida to‘liq ishlaydigan VS Code Monaco muharriri, HTML/CSS/JS jonli Preview sandboxi va o‘rnatilgan JavaScript terminali (`console.log`, xatolar va buyruqlar).
 - **Gamifikatsiyalangan O‘quvchi Kabineti**:
   - Dasturchi darajalari (Junior -> Junior+ -> Middle -> Senior).

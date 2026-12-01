@@ -7,14 +7,16 @@ import { useAppStore } from '@/lib/store';
 import {
   Laptop, Sun, Moon, Menu, X, BookOpen, Code2,
   FolderGit2, LayoutDashboard, User, LogOut, ChevronDown,
-  Home, Sparkles, Award
+  Home, Sparkles, Award, Trophy, Search
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CommandPalette } from '@/components/ui/CommandPalette';
 
 const navLinks = [
   { href: '/', label: 'Bosh sahifa', icon: Home },
   { href: '/darslar', label: 'Darslar', icon: BookOpen },
+  { href: '/sinov', label: 'Bilim Sinovi', icon: Trophy },
   { href: '/loyihalar', label: 'Loyihalar', icon: FolderGit2 },
   { href: '/code-editor', label: 'Kod Muharriri', icon: Code2 },
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -28,7 +30,20 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Track scroll for elevated style
   useEffect(() => {
@@ -129,6 +144,24 @@ export default function Navbar() {
 
         {/* ── Right actions ── */}
         <div className="flex items-center gap-2">
+          {/* Quick Search button (Ctrl+K) */}
+          <button
+            onClick={() => setSearchOpen(true)}
+            className={cn(
+              'flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
+              'border-gray-200/70 bg-gray-100/70 text-gray-500 hover:text-gray-900 hover:bg-gray-100',
+              'dark:border-white/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10'
+            )}
+            aria-label="Tezkor qidiruv"
+            title="Tezkor qidiruv (Ctrl+K)"
+          >
+            <Search className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span className="hidden xl:inline">Qidiruv</span>
+            <kbd className="hidden xl:inline-flex items-center rounded bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-bold text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-slate-700">
+              Ctrl+K
+            </kbd>
+          </button>
+
           {/* Theme toggle */}
           <motion.button
             onClick={toggleTheme}
@@ -451,6 +484,9 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Global Command Palette Modal */}
+      <CommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

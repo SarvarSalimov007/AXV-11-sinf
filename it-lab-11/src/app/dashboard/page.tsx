@@ -7,7 +7,7 @@ import {
   Layers, Trophy, Star, ShieldCheck, Flame, User,
   ChevronRight, ArrowRight, BarChart3, Sparkles,
   Zap, Target, Terminal, Compass, Check, CreditCard,
-  QrCode, Calendar, School
+  QrCode, Calendar, School, Bookmark, GraduationCap
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
@@ -67,6 +67,22 @@ const allBadges: BadgeDef[] = [
     icon: Award,
     color: 'from-purple-600 to-pink-600',
     glow: 'rgba(168, 85, 247, 0.4)'
+  },
+  {
+    id: "Blitz g'olibi",
+    title: "Blitz g'olibi",
+    description: "Tezkor Blitz Sinovida 80% dan yuqori natija ko'rsatdingiz",
+    icon: Zap,
+    color: 'from-amber-400 to-rose-500',
+    glow: 'rgba(245, 158, 11, 0.4)'
+  },
+  {
+    id: "Imtihon a'lochisi",
+    title: "Imtihon a'lochisi",
+    description: "Modul yoki Yakuniy imtihonda 85%+ ball oldingiz",
+    icon: GraduationCap,
+    color: 'from-cyan-500 to-blue-600',
+    glow: 'rgba(6, 182, 212, 0.4)'
   }
 ];
 
@@ -74,7 +90,7 @@ export default function DashboardPage() {
   const { 
     user, progress, totalScore, badges, 
     getTotalProgress, getModuleProgress, setShowAuthModal,
-    addBadge, schoolName
+    addBadge, schoolName, bookmarks, lessonNotes, examHistory
   } = useAppStore();
 
   const [mounted, setMounted] = useState(false);
@@ -509,7 +525,7 @@ export default function DashboardPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {allBadges.map((badge) => {
               const isEarned = badges.includes(badge.id);
               const BadgeIcon = badge.icon;
@@ -639,6 +655,105 @@ export default function DashboardPage() {
             )}
           </div>
 
+        </div>
+
+        {/* ── Saved Bookmarks & Bilim Sinovi Natijalari ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+          {/* Bookmarks & Notes */}
+          <div className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <Bookmark className="w-5 h-5 text-amber-500" />
+              Saqlangan darslar va konspektlar
+            </h2>
+
+            {mounted && bookmarks.length === 0 && Object.keys(lessonNotes).filter((k) => lessonNotes[k]?.trim()).length === 0 ? (
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6 text-center italic">
+                Hali xatcho&apos;pga qo&apos;shilgan darslar yoki konspektlar yo&apos;q. Istalgan dars ichidan &quot;Saqlash&quot; tugmasini bosing!
+              </p>
+            ) : (
+              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                {mounted && Array.from(new Set([...bookmarks, ...Object.keys(lessonNotes).filter((k) => lessonNotes[k]?.trim())])).map((bId) => {
+                  const lessonObj = allLessonsMap.find((l) => l.id === bId);
+                  if (!lessonObj) return null;
+                  const isSaved = bookmarks.includes(bId);
+                  const note = lessonNotes[bId]?.trim();
+                  return (
+                    <Link
+                      key={bId}
+                      href={`/darslar/${lessonObj.moduleId}/${lessonObj.id}`}
+                      className="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 hover:border-amber-400 transition-all text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-900 dark:text-white truncate flex items-center gap-1.5">
+                          {isSaved && <Bookmark className="w-3.5 h-3.5 text-amber-500 fill-current shrink-0" />}
+                          {lessonObj.title}
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </div>
+                      {note && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                          📝 {note}
+                        </p>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Bilim Sinovi Results */}
+          <div className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-amber-500" />
+                Bilim Sinovi Natijalari
+              </h2>
+              <Link
+                href="/sinov"
+                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+              >
+                Arena
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {mounted && examHistory.length === 0 ? (
+              <div className="py-6 text-center space-y-3">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 italic">
+                  Hali Blitz yoki Yakuniy imtihon topshirmagansiz.
+                </p>
+                <Link
+                  href="/sinov"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  Sinovni boshlash
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                {mounted && examHistory.slice(0, 6).map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 flex items-center justify-between text-xs"
+                  >
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-slate-900 dark:text-white truncate">
+                        {item.title}
+                      </h4>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {item.correctCount}/{item.totalCount} to&apos;g&apos;ri · {new Date(item.date).toLocaleDateString('uz-UZ')}
+                      </span>
+                    </div>
+                    <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 shrink-0">
+                      {item.score}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
       </main>
