@@ -53,7 +53,7 @@ Platforma Vercel bulutli serverlariga to‘liq joylashtirilgan va jonli ishlamoq
 
 Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 
-### I-BOSQICH: Dasturiy Ta’minot Ishlab Chiqish Asoslari (8 dars)
+### I-BOSQICH: Dasturiy Ta’minot Ishlab Chiqish Asoslari (9 dars)
 1. Axborot texnologiyalari ekotizimi va SDLC bosqichlari.
 2. Git versiyalar nazorati tizimi va GitHub bilan ishlash.
 3. Branching strategiyalari, Pull Request va Code Review madaniyati.
@@ -62,6 +62,7 @@ Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 6. REST API arxitekturasi va JSON ma’lumotlar almashinuvi.
 7. Dasturchilar jamoasida ishlash va samarali kommunikatsiya.
 8. Liderlik, loyihaviy tafakkur va vaqtni boshqarish (Time Management).
+9. Relyatsion ma’lumotlar bazasi va SQL asoslari (PostgreSQL, SQLite, CRUD, JOIN).
 *🏆 Modul Loyihasi: Shaxsiy Portfolio veb-saytini yaratish va GitHub Pages-ga joylash.*
 
 ### II-BOSQICH: DevOps va Uzluksiz Integratsiya (8 dars)
@@ -75,7 +76,7 @@ Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 8. CI/CD quvurlari va avtomatlashtirilgan testlash.
 *🏆 Modul Loyihasi: Docker konteynerida ishlaydigan to‘liq Web Application.*
 
-### III-BOSQICH: Cloud va Deployment (8 dars)
+### III-BOSQICH: Cloud va Deployment (9 dars)
 1. Zamonaviy Deployment tushunchasi va usullari.
 2. Muhit o‘zgaruvchilari (Environment Variables) va xavfsizlik.
 3. AWS, Microsoft Azure va Google Cloud ekotizimlari.
@@ -84,9 +85,10 @@ Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 6. SSL/TLS sertifikatlari va HTTPS xavfsiz ulanishi.
 7. Cloud Security va bulutdagi xavfsizlik qoidalari.
 8. Access Control, rollar va ma’lumotlar himoyasi.
+9. Zamonaviy Kiberxavfsizlik va Kriptografiya asoslari (AES, RSA, SHA-256, Zero Trust).
 *🏆 Modul Loyihasi: Veb-loyihani Cloud serveriga muvaffaqiyatli deploy qilish.*
 
-### IV-BOSQICH: Freelance va Startap (12 dars)
+### IV-BOSQICH: Freelance va Startap (13 dars)
 1. Freelance ekotizimi va zamonaviy bozor talablari.
 2. Xalqaro darajadagi dasturchi portfoliosini shakllantirish.
 3. GitHub faolligi va Case Study tayyorlash sirlari.
@@ -99,6 +101,7 @@ Platforma o‘quv dasturi 4 ta katta bosqichdan iborat:
 10. Loyihani boshqarish metodologiyalari.
 11. Agile, Scrum va Kanban tizimlari.
 12. Jira, Trello va ClickUp vositalaridan amaliy foydalanish.
+13. Sun’iy Intellekt va Katta Til Modellari (AI, LLM va Prompt Engineering).
 *🏆 Modul Loyihasi: Maktab uchun foydali Startup MVP loyihasi va biznes taqdimoti.*
 
 ---
