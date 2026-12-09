@@ -91,6 +91,14 @@ const allBadges: BadgeDef[] = [
     icon: Code2,
     color: 'from-emerald-400 to-cyan-600',
     glow: 'rgba(16, 185, 129, 0.4)'
+  },
+  {
+    id: "O'yin chempioni",
+    title: "O'yin chempioni",
+    description: "IT Mini-O'yinlardan birida yuqori rekord o'rnatdingiz",
+    icon: Trophy,
+    color: 'from-fuchsia-500 to-purple-600',
+    glow: 'rgba(217, 70, 239, 0.4)'
   }
 ];
 

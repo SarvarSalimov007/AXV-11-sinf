@@ -25,6 +25,7 @@ const QUICK_PAGES: CommandItem[] = [
   { id: 'pg-darslar', category: 'Sahifa', title: 'Barcha darslar katalogi', subtitle: '4 ta bosqich, 39 ta interaktiv dars', href: '/darslar', keywords: 'darslar kurslar modullar' },
   { id: 'pg-mashqlar', category: 'Sahifa', title: 'Kod Mashqlari Arenasi', subtitle: '10 ta avtomatik tekshiriladigan JavaScript masalalari', href: '/mashqlar', keywords: 'mashqlar leetcode masala kod algoritm' },
   { id: 'pg-sinov', category: 'Sahifa', title: 'Bilim Sinovi & Flashcardlar', subtitle: 'Tezkor Blitz, Yakuniy imtihon va Flashcardlar', href: '/sinov', keywords: 'sinov imtihon blitz test flashcard olimpiada' },
+  { id: 'pg-oyinlar', category: 'Sahifa', title: "IT Mini-O'yinlar Markazi", subtitle: 'Code Typer, Binary Decoder, Bug Hunter, Memory Match', href: '/oyinlar', keywords: 'oyinlar mini game typer binary bug hunter memory' },
   { id: 'pg-loyihalar', category: 'Sahifa', title: 'Amaliy Loyihalar', subtitle: 'Har bir modul yakunidagi real loyihalar', href: '/loyihalar', keywords: 'loyihalar portfolio github' },
   { id: 'pg-editor', category: 'Sahifa', title: 'Kod Muharriri & Terminal', subtitle: 'Brauzerda HTML/CSS/JS yozish va jonli sinash', href: '/code-editor', keywords: 'kod muharrir editor ide terminal' },
   { id: 'pg-dash', category: 'Sahifa', title: 'O\'quvchi Dashboardi', subtitle: 'Ballar, nishonlar, xatcho\'plar va natijalar', href: '/dashboard', keywords: 'dashboard profil natija ball' },

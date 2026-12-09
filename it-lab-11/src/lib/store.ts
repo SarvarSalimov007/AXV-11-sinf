@@ -86,6 +86,16 @@ interface AppState {
   recordDailyActivity: () => void;
   solvedChallenges: string[];
   markChallengeSolved: (challengeId: string, xp: number) => void;
+  gameRecords: {
+    codeTyperWpm: number;
+    binaryBest: number;
+    bugHunterBest: number;
+    memoryBestMoves: number | null;
+  };
+  updateGameRecord: (
+    game: 'codeTyperWpm' | 'binaryBest' | 'bugHunterBest' | 'memoryBestMoves',
+    value: number
+  ) => void;
   activeLessonId: string | null;
   setActiveLessonId: (id: string | null) => void;
   showAuthModal: boolean;
@@ -377,6 +387,29 @@ export const useAppStore = create<AppState>()(
                 : state.badges,
           });
         }
+        get().recordDailyActivity();
+      },
+
+      // Mini-game Records
+      gameRecords: {
+        codeTyperWpm: 0,
+        binaryBest: 0,
+        bugHunterBest: 0,
+        memoryBestMoves: null,
+      },
+      updateGameRecord: (game, value) => {
+        set((state) => {
+          const prev = state.gameRecords;
+          let updated = { ...prev };
+          if (game === 'memoryBestMoves') {
+            if (prev.memoryBestMoves === null || value < prev.memoryBestMoves) {
+              updated.memoryBestMoves = value;
+            }
+          } else if (value > prev[game]) {
+            updated[game] = value;
+          }
+          return { gameRecords: updated };
+        });
         get().recordDailyActivity();
       },
 
