@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import {
   Gamepad2, Keyboard, Binary, Bug, Puzzle, Trophy,
   Play, RotateCcw, Clock, Zap, CheckCircle2, XCircle,
-  Sparkles, Award, ArrowLeft
+  Sparkles, Award, ArrowLeft, ArrowRight
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { Navbar } from '@/components/layout/Navbar';
@@ -369,7 +370,40 @@ export default function OyinlarPage() {
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10">
         {/* ═══ HUB ═══ */}
         {activeGame === 'hub' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-6">
+            {/* Monkeytype Arena Banner */}
+            <div className="bg-gradient-to-br from-slate-900 via-amber-950/70 to-slate-900 rounded-3xl p-6 sm:p-8 text-white border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="flex items-start gap-4">
+                <div className="p-3.5 rounded-2xl bg-amber-500/20 border border-amber-400/30 text-amber-400 shrink-0">
+                  <Keyboard className="w-8 h-8" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase">
+                      Monkeytype Rejimi
+                    </span>
+                    <span className="text-xs font-mono text-amber-300 font-bold">
+                      Rekord: {mounted ? gameRecords.monkeyTypeWpm : 0} WPM
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-black">
+                    IT Type — Tez Yozish Arenasi (15s / 30s / 60s)
+                  </h2>
+                  <p className="text-sm text-slate-300 max-w-xl mt-1">
+                    O&apos;zbekcha, Inglizcha IT va Kod &amp; Belgilar rejimlarida klaviaturada tez yozish bo&apos;yicha rekord o&apos;rnating!
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/typing"
+                className="shrink-0 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2"
+              >
+                Boshlash
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 1. Code Typer */}
             <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-500/40 transition-all flex flex-col justify-between">
               <div>
@@ -476,6 +510,7 @@ export default function OyinlarPage() {
                 <Play className="w-4 h-4 fill-current" />
                 O&apos;ynash
               </button>
+            </div>
             </div>
           </div>
         )}
