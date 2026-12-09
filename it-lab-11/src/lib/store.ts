@@ -92,9 +92,22 @@ interface AppState {
     bugHunterBest: number;
     memoryBestMoves: number | null;
     monkeyTypeWpm: number;
+    snakeBest: number;
+    cyberBest: number;
+    hexBest: number;
+    reflexBest: number;
   };
   updateGameRecord: (
-    game: 'codeTyperWpm' | 'binaryBest' | 'bugHunterBest' | 'memoryBestMoves' | 'monkeyTypeWpm',
+    game:
+      | 'codeTyperWpm'
+      | 'binaryBest'
+      | 'bugHunterBest'
+      | 'memoryBestMoves'
+      | 'monkeyTypeWpm'
+      | 'snakeBest'
+      | 'cyberBest'
+      | 'hexBest'
+      | 'reflexBest',
     value: number
   ) => void;
   activeLessonId: string | null;
@@ -398,6 +411,10 @@ export const useAppStore = create<AppState>()(
         bugHunterBest: 0,
         memoryBestMoves: null,
         monkeyTypeWpm: 0,
+        snakeBest: 0,
+        cyberBest: 0,
+        hexBest: 0,
+        reflexBest: 0,
       },
       updateGameRecord: (game, value) => {
         set((state) => {
