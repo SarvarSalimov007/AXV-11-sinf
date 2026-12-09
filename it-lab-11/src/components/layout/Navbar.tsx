@@ -91,21 +91,21 @@ export default function Navbar() {
       {/* Subtle bottom glow line */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* ── Logo ── */}
-        <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setMobileOpen(false)}>
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-lg shadow-blue-500/30 transition-transform duration-300 group-hover:scale-110">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0" onClick={() => setMobileOpen(false)}>
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-lg shadow-blue-500/30 transition-transform duration-300 group-hover:scale-110">
             {/* Animated pulse ring */}
             <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 animate-ping opacity-20" />
             <Laptop className="relative h-5 w-5 text-white" />
           </div>
-          <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+          <span className="text-lg sm:text-xl font-extrabold tracking-tight whitespace-nowrap bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
             IT LAB 11
           </span>
         </Link>
 
         {/* ── Desktop nav ── */}
-        <nav className="hidden lg:flex items-center gap-0.5">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {navLinks.map((link) => {
             const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
             const Icon = link.icon;
@@ -114,17 +114,17 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-300 group',
+                  'relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-300 group',
                   isActive
                     ? 'bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-purple-600/10 text-blue-700 dark:from-blue-500/15 dark:via-indigo-500/15 dark:to-purple-500/15 dark:text-blue-300'
                     : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                 )}
               >
                 <Icon className={cn(
-                  'h-4 w-4 transition-colors duration-300',
+                  'h-4 w-4 shrink-0 transition-colors duration-300',
                   isActive ? 'text-blue-600 dark:text-blue-400' : 'group-hover:text-blue-500'
                 )} />
-                {link.label}
+                <span>{link.label}</span>
                 {/* Animated bottom underline on hover */}
                 <span
                   className={cn(
@@ -145,12 +145,12 @@ export default function Navbar() {
         </nav>
 
         {/* ── Right actions ── */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Quick Search button (Ctrl+K) */}
           <button
             onClick={() => setSearchOpen(true)}
             className={cn(
-              'flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
+              'flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer shrink-0',
               'border-gray-200/70 bg-gray-100/70 text-gray-500 hover:text-gray-900 hover:bg-gray-100',
               'dark:border-white/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10'
             )}
@@ -158,8 +158,8 @@ export default function Navbar() {
             title="Tezkor qidiruv (Ctrl+K)"
           >
             <Search className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-            <span className="hidden xl:inline">Qidiruv</span>
-            <kbd className="hidden xl:inline-flex items-center rounded bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-bold text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-slate-700">
+            <span className="hidden 2xl:inline">Qidiruv</span>
+            <kbd className="hidden 2xl:inline-flex items-center rounded bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-bold text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-slate-700">
               Ctrl+K
             </kbd>
           </button>
@@ -310,7 +310,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             whileTap={{ scale: 0.85 }}
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-xl lg:hidden transition-colors',
+              'flex h-9 w-9 items-center justify-center rounded-xl xl:hidden transition-colors',
               'text-gray-500 hover:bg-gray-100/80 hover:text-gray-900',
               'dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white'
             )}
@@ -359,7 +359,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 top-16 z-40 lg:hidden"
+            className="fixed inset-0 top-16 z-40 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

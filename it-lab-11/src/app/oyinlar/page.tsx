@@ -5,15 +5,16 @@ import Link from 'next/link';
 import {
   Gamepad2, Keyboard, Binary, Bug, Puzzle, Trophy,
   Play, RotateCcw, Clock, Zap, CheckCircle2, XCircle,
-  Sparkles, Award, ArrowLeft, ArrowRight
+  Sparkles, Award, ArrowLeft, ArrowRight, ShieldAlert, Palette
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AuthModal } from '@/components/ui/AuthModal';
+import { SnakeGame, CyberDefenseGame, HexColorGame, ReflexGame } from '@/components/games/ExtraGames';
 import { cn } from '@/lib/utils';
 
-type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory';
+type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory' | 'snake' | 'cyber' | 'hex' | 'reflex';
 
 // ─── 1. CODE TYPER DATA ─────────────────────────────────────────────
 const TYPER_SNIPPETS = [
@@ -511,6 +512,114 @@ export default function OyinlarPage() {
                 O&apos;ynash
               </button>
             </div>
+
+            {/* 5. IT Snake */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <Gamepad2 className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.snakeBest : 0} ball
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🐍 IT Snake (Kiber Iloncha)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Klassik iloncha o&apos;yini! Ma&apos;lumot paketlarini yig&apos;ing, devorlarga urilmang va +XP yig&apos;ing (kompyuter va telefon uchun).
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('snake')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
+
+            {/* 6. Cyber Defense */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+                    <ShieldAlert className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.cyberBest : 0} ta
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  ☄️ Kiber-Hujumdan Himoya
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Osmondan tushayotgan DDoS, SQLi, XSS viruslarini serverga yetib kelmasidan oldin yozib yo&apos;q qiling!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('cyber')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
+
+            {/* 7. Hex Color Hunter */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-pink-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-pink-100 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400">
+                    <Palette className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.hexBest : 0} / 8
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🎨 Hex Color Hunter (Dizayner Ko&apos;zi)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  CSS Hex rang kodiga qarab to&apos;g&apos;ri rangni toping — haqiqiy Frontend dasturchi va dizaynerlar uchun!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('hex')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold text-sm shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
+
+            {/* 8. Reflex Quiz */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                    <Zap className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.reflexBest : 0} / 10
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  ⚡ Tezkor Mantiq (To&apos;g&apos;ri / Xato)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  3 ta jon bilan JavaScript, SQL va Kiberxavfsizlik faktlari to&apos;g&apos;ri yoki xatoligini tezkor aniqlang!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('reflex')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
             </div>
           </div>
         )}
@@ -762,6 +871,18 @@ export default function OyinlarPage() {
             </div>
           </div>
         )}
+
+        {/* ═══ GAME 5: IT SNAKE ═══ */}
+        {activeGame === 'snake' && <SnakeGame />}
+
+        {/* ═══ GAME 6: CYBER DEFENSE ═══ */}
+        {activeGame === 'cyber' && <CyberDefenseGame />}
+
+        {/* ═══ GAME 7: HEX COLOR HUNTER ═══ */}
+        {activeGame === 'hex' && <HexColorGame />}
+
+        {/* ═══ GAME 8: REFLEX QUIZ ═══ */}
+        {activeGame === 'reflex' && <ReflexGame />}
       </main>
 
       <Footer />
