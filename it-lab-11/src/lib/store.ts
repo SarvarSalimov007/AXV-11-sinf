@@ -54,6 +54,8 @@ export interface EditorSnippet {
 interface AppState {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
+  soundEnabled: boolean;
+  toggleSound: () => void;
   user: User | null;
   setUser: (user: User | null) => void;
   registeredUsers: User[];
@@ -91,6 +93,8 @@ interface AppState {
     binaryBest: number;
     bugHunterBest: number;
     memoryBestMoves: number | null;
+    wordleWins: number;
+    promptBest: number;
     monkeyTypeWpm: number;
     snakeBest: number;
     cyberBest: number;
@@ -103,6 +107,8 @@ interface AppState {
       | 'binaryBest'
       | 'bugHunterBest'
       | 'memoryBestMoves'
+      | 'wordleWins'
+      | 'promptBest'
       | 'monkeyTypeWpm'
       | 'snakeBest'
       | 'cyberBest'
@@ -151,10 +157,13 @@ const INITIAL_REGISTERED_USERS: User[] = [
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      // Theme
+      // Theme & Sound
       theme: 'light',
       toggleTheme: () =>
         set((state) => ({ theme: state.theme === 'light' ? 'dark' : 'light' })),
+      soundEnabled: true,
+      toggleSound: () =>
+        set((state) => ({ soundEnabled: !state.soundEnabled })),
 
       // User & Auth State
       user: null,
@@ -410,6 +419,8 @@ export const useAppStore = create<AppState>()(
         binaryBest: 0,
         bugHunterBest: 0,
         memoryBestMoves: null,
+        wordleWins: 0,
+        promptBest: 0,
         monkeyTypeWpm: 0,
         snakeBest: 0,
         cyberBest: 0,

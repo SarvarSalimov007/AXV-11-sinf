@@ -5,16 +5,17 @@ import Link from 'next/link';
 import {
   Gamepad2, Keyboard, Binary, Bug, Puzzle, Trophy,
   Play, RotateCcw, Clock, Zap, CheckCircle2, XCircle,
-  Sparkles, Award, ArrowLeft, ArrowRight, ShieldAlert, Palette
+  Sparkles, Award, ArrowLeft, ArrowRight, ShieldAlert, Palette, Bot, Grid3X3
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AuthModal } from '@/components/ui/AuthModal';
 import { SnakeGame, CyberDefenseGame, HexColorGame, ReflexGame } from '@/components/games/ExtraGames';
+import { WordleGame, PromptMasterGame } from '@/components/games/ProGames';
 import { cn } from '@/lib/utils';
 
-type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory' | 'snake' | 'cyber' | 'hex' | 'reflex';
+type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory' | 'snake' | 'cyber' | 'hex' | 'reflex' | 'wordle' | 'prompt';
 
 // ─── 1. CODE TYPER DATA ─────────────────────────────────────────────
 const TYPER_SNIPPETS = [
@@ -620,6 +621,60 @@ export default function OyinlarPage() {
                 O&apos;ynash
               </button>
             </div>
+
+            {/* 9. IT Wordle */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <Grid3X3 className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    G&apos;alaba: {mounted ? gameRecords.wordleWins || 0 : 0} ta
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🟩 IT Wordle (So&apos;zni Top)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  6 ta urinishda yashirin 6 harfli IT atamasini (DOCKER, GITHUB, SERVER...) toping (+40 XP)!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('wordle')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
+
+            {/* 10. Prompt Master */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                    <Bot className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.promptBest || 0 : 0} / 3
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🤖 Prompt Ustasi (AI Simulyator)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Sun&apos;iy Intellektdan eng sifatli natija olish uchun mukammal Rol, Kontekst va Formatni tanlang!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('prompt')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
             </div>
           </div>
         )}
@@ -883,6 +938,12 @@ export default function OyinlarPage() {
 
         {/* ═══ GAME 8: REFLEX QUIZ ═══ */}
         {activeGame === 'reflex' && <ReflexGame />}
+
+        {/* ═══ GAME 9: IT WORDLE ═══ */}
+        {activeGame === 'wordle' && <WordleGame />}
+
+        {/* ═══ GAME 10: PROMPT MASTER ═══ */}
+        {activeGame === 'prompt' && <PromptMasterGame />}
       </main>
 
       <Footer />

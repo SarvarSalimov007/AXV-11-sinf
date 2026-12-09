@@ -11,6 +11,7 @@ const platformLinks = [
   { href: '/sinov', label: 'Bilim Sinovi & Flashcardlar', icon: Trophy },
   { href: '/oyinlar', label: "IT Mini-O'yinlar", icon: Gamepad2 },
   { href: '/typing', label: 'IT Type (Monkeytype)', icon: Keyboard },
+  { href: '/terminal', label: 'Linux & SQL Terminal', icon: Terminal },
   { href: '/loyihalar', label: 'Amaliy Loyihalar', icon: FolderGit2 },
   { href: '/code-editor', label: 'Interaktiv Kod Muharriri', icon: Code2 },
   { href: '/dashboard', label: 'O\'quvchi Dashboardi', icon: LayoutDashboard },
