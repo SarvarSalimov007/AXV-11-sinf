@@ -81,6 +81,11 @@ interface AppState {
   addExamResult: (result: ExamResult) => void;
   customEditorSnippet: EditorSnippet | null;
   setCustomEditorSnippet: (snippet: EditorSnippet | null) => void;
+  streakCount: number;
+  lastActiveDate: string | null;
+  recordDailyActivity: () => void;
+  solvedChallenges: string[];
+  markChallengeSolved: (challengeId: string, xp: number) => void;
   activeLessonId: string | null;
   setActiveLessonId: (id: string | null) => void;
   showAuthModal: boolean;
@@ -234,7 +239,7 @@ export const useAppStore = create<AppState>()(
 
       // Progress
       progress: [],
-      updateProgress: (lessonId, completed, quizScore) =>
+      updateProgress: (lessonId, completed, quizScore) => {
         set((state) => {
           const existing = state.progress.find((p) => p.lessonId === lessonId);
           if (existing) {
@@ -262,7 +267,11 @@ export const useAppStore = create<AppState>()(
               },
             ],
           };
-        }),
+        });
+        if (completed) {
+          get().recordDailyActivity();
+        }
+      },
 
       getLessonProgress: (lessonId) => {
         return get().progress.find((p) => p.lessonId === lessonId);
@@ -319,14 +328,57 @@ export const useAppStore = create<AppState>()(
 
       // Exam History (Bilim Sinovi natijalari)
       examHistory: [],
-      addExamResult: (result) =>
+      addExamResult: (result) => {
         set((state) => ({
           examHistory: [result, ...state.examHistory].slice(0, 20),
-        })),
+        }));
+        get().recordDailyActivity();
+      },
 
       // Custom Editor Snippet handoff from Lessons
       customEditorSnippet: null,
       setCustomEditorSnippet: (snippet) => set({ customEditorSnippet: snippet }),
+
+      // Daily Streak
+      streakCount: 0,
+      lastActiveDate: null,
+      recordDailyActivity: () =>
+        set((state) => {
+          const today = new Date().toISOString().split('T')[0];
+          if (state.lastActiveDate === today) {
+            return {};
+          }
+          const yesterdayDate = new Date();
+          yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+          const yesterday = yesterdayDate.toISOString().split('T')[0];
+
+          const nextStreak =
+            state.lastActiveDate === yesterday ? state.streakCount + 1 : 1;
+
+          return {
+            streakCount: nextStreak,
+            lastActiveDate: today,
+          };
+        }),
+
+      // Solved Coding Challenges
+      solvedChallenges: [],
+      markChallengeSolved: (challengeId, xp) => {
+        const state = get();
+        const isNew = !state.solvedChallenges.includes(challengeId);
+        if (isNew) {
+          const updated = [...state.solvedChallenges, challengeId];
+          set({
+            solvedChallenges: updated,
+            totalScore: state.totalScore + xp,
+            badges:
+              updated.length >= 3 && !state.badges.includes('Algoritm ustasi')
+                ? [...state.badges, 'Algoritm ustasi']
+                : state.badges,
+          });
+        }
+        get().recordDailyActivity();
+      },
 
       // Active lesson
       activeLessonId: null,

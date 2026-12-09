@@ -1,0 +1,18 @@
+{
+  "name": "IT LAB 11 — Interaktiv Dasturlash Platformasi",
+  "short_name": "IT LAB 11",
+  "description": "11-sinf o'quvchilari uchun zamonaviy dasturiy ta'minot, SQL, DevOps, Docker, Cloud, Kiberxavfsizlik va AI ta'lim platformasi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#2563eb",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

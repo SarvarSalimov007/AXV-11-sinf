@@ -56,14 +56,175 @@ export default function SertifikatPage() {
     setSchoolName(val);
   };
 
+  const getVerifyPath = () => {
+    const params = new URLSearchParams({
+      id: certId,
+      name: studentName || 'Salimov Sarvar',
+      grade: studentGrade || '11-A sinf',
+      school: localSchoolName || '11-sonli maktab',
+      teacher: localTeacherName || 'Rustam Karimov',
+      date: currentDate || new Date().toLocaleDateString('uz-UZ'),
+      score: String(totalScore || 0),
+    });
+    return `/sertifikat/verify?${params.toString()}`;
+  };
+
   const handlePrint = () => {
     window.print();
   };
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
+    const fullUrl = `${window.location.origin}${getVerifyPath()}`;
+    navigator.clipboard.writeText(fullUrl);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  const handleDownloadPng = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1600;
+    canvas.height = 1120;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // White background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle top/bottom accent
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+    grad.addColorStop(0, '#1e3a8a');
+    grad.addColorStop(0.5, '#4f46e5');
+    grad.addColorStop(1, '#7c3aed');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, 18);
+    ctx.fillRect(0, canvas.height - 18, canvas.width, 18);
+
+    // Outer & Inner gold borders
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+    ctx.strokeRect(66, 66, canvas.width - 132, canvas.height - 132);
+
+    ctx.textAlign = 'center';
+
+    // Ministry / School Header
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(
+      "O'ZBEKISTON RESPUBLIKASI MAKTAB VA MAKTABGACHA TA'LIM VAZIRLIGI",
+      canvas.width / 2,
+      150
+    );
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(
+      `${(localSchoolName || '11-sonli maktab').toUpperCase()} • IT LAB 11 AKADEMIYASI`,
+      canvas.width / 2,
+      190
+    );
+
+    // Main Title
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 74px Georgia, serif';
+    ctx.fillText('SERTIFIKAT', canvas.width / 2, 300);
+
+    // Divider line
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(canvas.width / 2 - 120, 326, 240, 4);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'italic 22px Georgia, serif';
+    ctx.fillText('Ushbu rasmiy sertifikat tasdiqlaydi:', canvas.width / 2, 380);
+
+    // Student Name
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 56px Georgia, serif';
+    ctx.fillText(studentName || 'Salimov Sarvar', canvas.width / 2, 470);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(canvas.width / 2 - 260, 492, 520, 2);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText(
+      `${studentGrade || '11-A sinf'} o'quvchisi`,
+      canvas.width / 2,
+      535
+    );
+
+    // Description (wrapped cleanly across 2 lines)
+    ctx.fillStyle = '#334155';
+    ctx.font = '22px sans-serif';
+    ctx.fillText(
+      "IT LAB 11 dasturi doirasidagi 4 ta asosiy modul (SDLC, Git, SQL, Docker,",
+      canvas.width / 2,
+      615
+    );
+    ctx.fillText(
+      "Linux, Cloud, Kiberxavfsizlik, AI va Startup MVP)ni muvaffaqiyatli tamomlagani uchun taqdirlanadi.",
+      canvas.width / 2,
+      650
+    );
+
+    // Skills pill text
+    ctx.fillStyle = '#1e40af';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(
+      '✓ SDLC & Git   ✓ SQL & Clean Code   ✓ Docker & Linux   ✓ Cloud & Security   ✓ AI & Startup MVP',
+      canvas.width / 2,
+      725
+    );
+
+    // Signatures row
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(160, 810);
+    ctx.lineTo(canvas.width - 160, 810);
+    ctx.stroke();
+
+    // Left: Teacher
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'italic bold 28px Georgia, serif';
+    ctx.fillText(localTeacherName || 'Rustam Karimov', 180, 895);
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('INFORMATIKA FANI USTOZI', 180, 930);
+
+    // Center: Gold Seal
+    ctx.textAlign = 'center';
+    ctx.beginPath();
+    ctx.arc(canvas.width / 2, 895, 52, 0, Math.PI * 2);
+    ctx.fillStyle = '#f59e0b';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#fef3c7';
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.fillText('VERIFIED', canvas.width / 2, 901);
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(`ID: ${certId}`, canvas.width / 2, 975);
+
+    // Right: Council & Date
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'italic bold 28px Georgia, serif';
+    ctx.fillText('IT LAB 11 Kengashi', canvas.width - 180, 895);
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(`SANA: ${currentDate || new Date().toLocaleDateString('uz-UZ')}`, canvas.width - 180, 930);
+
+    const link = document.createElement('a');
+    link.download = `IT-LAB-11-Sertifikat-${certId}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   };
 
   const totalProgress = getTotalProgress();
@@ -94,12 +255,28 @@ export default function SertifikatPage() {
 
           <div className="flex items-center gap-2.5 flex-wrap">
             <button
+              onClick={handleDownloadPng}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              PNG Yuklash
+            </button>
+
+            <button
               onClick={handlePrint}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />
-              Chop etish / PDF Saqlash
+              Chop etish / PDF
             </button>
+
+            <Link
+              href={getVerifyPath()}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 hover:bg-amber-200 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold text-xs border border-amber-300 dark:border-amber-700 transition-all"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Tekshirish
+            </Link>
 
             <button
               onClick={handleShare}
@@ -108,7 +285,7 @@ export default function SertifikatPage() {
               {copiedLink ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-500" />
-                  <span>Nusxalandi!</span>
+                  <span>Havola nusxalandi!</span>
                 </>
               ) : (
                 <>

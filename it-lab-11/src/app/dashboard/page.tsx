@@ -83,6 +83,14 @@ const allBadges: BadgeDef[] = [
     icon: GraduationCap,
     color: 'from-cyan-500 to-blue-600',
     glow: 'rgba(6, 182, 212, 0.4)'
+  },
+  {
+    id: 'Algoritm ustasi',
+    title: 'Algoritm ustasi',
+    description: 'Kod Mashqlaridan kamida 3 ta masalani muvaffaqiyatli yechdingiz',
+    icon: Code2,
+    color: 'from-emerald-400 to-cyan-600',
+    glow: 'rgba(16, 185, 129, 0.4)'
   }
 ];
 
@@ -90,7 +98,8 @@ export default function DashboardPage() {
   const { 
     user, progress, totalScore, badges, 
     getTotalProgress, getModuleProgress, setShowAuthModal,
-    addBadge, schoolName, bookmarks, lessonNotes, examHistory
+    addBadge, schoolName, bookmarks, lessonNotes, examHistory,
+    streakCount, solvedChallenges, registeredUsers
   } = useAppStore();
 
   const [mounted, setMounted] = useState(false);
@@ -366,15 +375,20 @@ export default function DashboardPage() {
 
           <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm">
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Tugallangan modullar</span>
-              <Layers className="w-5 h-5 text-purple-500 dark:text-purple-400" />
+              <span className="text-xs font-bold uppercase tracking-wider">Kunlik Streak &amp; Mashqlar</span>
+              <Flame className="w-5 h-5 text-orange-500" />
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-              {completedModulesCount} <span className="text-xs text-slate-400 font-normal">/ 4 ta</span>
+            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <span>{mounted ? streakCount : 0} kun</span>
+              <span className="text-sm font-bold text-orange-500">🔥</span>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 block">
-              Barcha asosiy bosqichlar
-            </span>
+            <Link
+              href="/mashqlar"
+              className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-2 inline-flex items-center gap-1 hover:underline"
+            >
+              <Code2 className="w-3.5 h-3.5" />
+              {mounted ? solvedChallenges.length : 0} / 10 ta kod masalasi
+            </Link>
           </div>
 
           <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm">
@@ -755,6 +769,103 @@ export default function DashboardPage() {
             )}
           </div>
         </div>
+
+        {/* ── Sinf Reytingi (Leaderboard) ── */}
+        <section className="mt-8 rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-amber-500" />
+                Sinf Reytingi (Leaderboard)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Darslar, kod masalalari va imtihonlardan to&apos;plangan ballar bo&apos;yicha yetakchilar
+              </p>
+            </div>
+            <Link
+              href="/mashqlar"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-xs font-bold border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all"
+            >
+              <Zap className="w-3.5 h-3.5" />
+              Ball yig&apos;ish (+XP)
+            </Link>
+          </div>
+
+          <div className="space-y-2.5">
+            {mounted && (() => {
+              const samplePeers = [
+                { id: 'peer-1', name: 'Madina Karimova', grade: '11-A', score: 1240, streak: 7 },
+                { id: 'peer-2', name: 'Jasur Aliyev', grade: '11-B', score: 980, streak: 5 },
+                { id: 'peer-3', name: 'Dilnoza Rahimova', grade: '11-A', score: 760, streak: 4 },
+                { id: 'peer-4', name: 'Azizbek Tursunov', grade: '11-C', score: 540, streak: 2 },
+              ];
+              const currentEntry = {
+                id: user?.id || 'current-me',
+                name: user?.name || 'Siz (Mehmon)',
+                grade: user?.grade || '11-A',
+                score: totalScore,
+                streak: streakCount,
+                isMe: true,
+              };
+              const extraRegistered = registeredUsers
+                .filter((u) => u.role === 'student' && u.id !== user?.id && !samplePeers.some((p) => p.name === u.name))
+                .map((u, i) => ({
+                  id: u.id,
+                  name: u.name,
+                  grade: u.grade,
+                  score: Math.max(120, 450 - i * 80),
+                  streak: 1,
+                  isMe: false,
+                }));
+
+              const board = [
+                ...samplePeers.map((p) => ({ ...p, isMe: false })),
+                ...extraRegistered,
+                currentEntry,
+              ].sort((a, b) => b.score - a.score);
+
+              return board.slice(0, 6).map((entry, idx) => (
+                <div
+                  key={entry.id}
+                  className={cn(
+                    'p-3.5 sm:p-4 rounded-2xl border flex items-center justify-between gap-3 transition-all',
+                    entry.isMe
+                      ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-400 dark:border-blue-600 shadow-sm'
+                      : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800'
+                  )}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={cn(
+                        'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0',
+                        idx === 0
+                          ? 'bg-amber-400 text-slate-950'
+                          : idx === 1
+                          ? 'bg-slate-300 text-slate-900'
+                          : idx === 2
+                          ? 'bg-amber-700 text-white'
+                          : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                      )}
+                    >
+                      #{idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                        {entry.name} {entry.isMe && <span className="text-blue-600 dark:text-blue-400">(Siz)</span>}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {entry.grade} · 🔥 {entry.streak} kun streak
+                      </p>
+                    </div>
+                  </div>
+                  <span className="font-black text-sm text-amber-600 dark:text-amber-400 shrink-0">
+                    {entry.score} XP
+                  </span>
+                </div>
+              ));
+            })()}
+          </div>
+        </section>
 
       </main>
 

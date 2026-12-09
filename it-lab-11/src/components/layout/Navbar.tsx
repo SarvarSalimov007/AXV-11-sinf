@@ -7,7 +7,7 @@ import { useAppStore } from '@/lib/store';
 import {
   Laptop, Sun, Moon, Menu, X, BookOpen, Code2,
   FolderGit2, LayoutDashboard, User, LogOut, ChevronDown,
-  Home, Sparkles, Award, Trophy, Search
+  Home, Sparkles, Award, Trophy, Search, Terminal
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,6 +16,7 @@ import { CommandPalette } from '@/components/ui/CommandPalette';
 const navLinks = [
   { href: '/', label: 'Bosh sahifa', icon: Home },
   { href: '/darslar', label: 'Darslar', icon: BookOpen },
+  { href: '/mashqlar', label: 'Mashqlar', icon: Terminal },
   { href: '/sinov', label: 'Bilim Sinovi', icon: Trophy },
   { href: '/loyihalar', label: 'Loyihalar', icon: FolderGit2 },
   { href: '/code-editor', label: 'Kod Muharriri', icon: Code2 },
