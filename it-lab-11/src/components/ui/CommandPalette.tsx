@@ -29,6 +29,7 @@ const QUICK_PAGES: CommandItem[] = [
   { id: 'pg-typing', category: 'Sahifa', title: 'IT Type (Monkeytype)', subtitle: "15s/30s/60s tez yozish arenasi (O'zbekcha, IT, Kod)", href: '/typing', keywords: 'typing monkeytype tez yozish wpm klaviatura' },
   { id: 'pg-terminal', category: 'Sahifa', title: 'Linux & SQL Terminal Simulyatori', subtitle: 'Bash, Git, Docker va SQL so\'rovlari amaliyoti', href: '/terminal', keywords: 'terminal linux bash sql konsol docker git' },
   { id: 'pg-karyera', category: 'Sahifa', title: 'IT Karyera Testi', subtitle: 'Frontend, Backend, DevOps, Security yoki AI yo\'nalishini aniqlash', href: '/karyera', keywords: 'karyera kasb yonalish test roadmap' },
+  { id: 'pg-lugat', category: 'Sahifa', title: "IT Lug'at & Pomodoro Taymeri", subtitle: 'Git, Docker, SQL shpargalkalar va 25/5 fokus taymeri', href: '/lugat', keywords: 'lugat cheatsheet pomodoro taymer fokus buyruq' },
   { id: 'pg-loyihalar', category: 'Sahifa', title: 'Amaliy Loyihalar', subtitle: 'Har bir modul yakunidagi real loyihalar', href: '/loyihalar', keywords: 'loyihalar portfolio github' },
   { id: 'pg-editor', category: 'Sahifa', title: 'Kod Muharriri & Terminal', subtitle: 'Brauzerda HTML/CSS/JS yozish va jonli sinash', href: '/code-editor', keywords: 'kod muharrir editor ide terminal' },
   { id: 'pg-dash', category: 'Sahifa', title: 'O\'quvchi Dashboardi', subtitle: 'Ballar, nishonlar, xatcho\'plar va natijalar', href: '/dashboard', keywords: 'dashboard profil natija ball' },

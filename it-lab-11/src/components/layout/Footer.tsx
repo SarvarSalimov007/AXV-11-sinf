@@ -13,6 +13,7 @@ const platformLinks = [
   { href: '/typing', label: 'IT Type (Monkeytype)', icon: Keyboard },
   { href: '/terminal', label: 'Linux & SQL Terminal', icon: Terminal },
   { href: '/karyera', label: 'IT Karyera Testi', icon: Compass },
+  { href: '/lugat', label: "IT Lug'at & Pomodoro", icon: BookOpen },
   { href: '/loyihalar', label: 'Amaliy Loyihalar', icon: FolderGit2 },
   { href: '/code-editor', label: 'Interaktiv Kod Muharriri', icon: Code2 },
   { href: '/dashboard', label: 'O\'quvchi Dashboardi', icon: LayoutDashboard },

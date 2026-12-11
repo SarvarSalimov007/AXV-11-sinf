@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   Gamepad2, Keyboard, Binary, Bug, Puzzle, Trophy,
   Play, RotateCcw, Clock, Zap, CheckCircle2, XCircle,
-  Sparkles, Award, ArrowLeft, ArrowRight, ShieldAlert, Palette, Bot, Grid3X3
+  Sparkles, Award, ArrowLeft, ArrowRight, ShieldAlert, Palette, Bot, Grid3X3, Network, Layers
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { Navbar } from '@/components/layout/Navbar';
@@ -13,9 +13,10 @@ import { Footer } from '@/components/layout/Footer';
 import { AuthModal } from '@/components/ui/AuthModal';
 import { SnakeGame, CyberDefenseGame, HexColorGame, ReflexGame } from '@/components/games/ExtraGames';
 import { WordleGame, PromptMasterGame } from '@/components/games/ProGames';
+import { Game2048, PortDetectiveGame } from '@/components/games/ArcadeGames';
 import { cn } from '@/lib/utils';
 
-type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory' | 'snake' | 'cyber' | 'hex' | 'reflex' | 'wordle' | 'prompt';
+type GameId = 'hub' | 'typer' | 'binary' | 'bughunter' | 'memory' | 'snake' | 'cyber' | 'hex' | 'reflex' | 'wordle' | 'prompt' | 'g2048' | 'ports';
 
 // ─── 1. CODE TYPER DATA ─────────────────────────────────────────────
 const TYPER_SNIPPETS = [
@@ -675,6 +676,60 @@ export default function OyinlarPage() {
                 O&apos;ynash
               </button>
             </div>
+
+            {/* 11. IT 2048 */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                    <Layers className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.best2048 || 0 : 0} ball
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🧱 IT 2048 (Bitlar Birlashuvi)
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  2, 4, 8, 16... 2048 gacha xotira bloklarini birlashtiring va rekord o&apos;rnating!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('g2048')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
+
+            {/* 12. Port Detective */}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3.5 rounded-2xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+                    <Network className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    Rekord: {mounted ? gameRecords.portBest || 0 : 0} / 8
+                  </span>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+                  🌐 Tarmoq Portlari Detektivi
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  :22, :80, :443, :5432 kabi server portlari qaysi xizmatga tegishli ekanligini toping!
+                </p>
+              </div>
+              <button
+                onClick={() => openGame('ports')}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                O&apos;ynash
+              </button>
+            </div>
             </div>
           </div>
         )}
@@ -944,6 +999,12 @@ export default function OyinlarPage() {
 
         {/* ═══ GAME 10: PROMPT MASTER ═══ */}
         {activeGame === 'prompt' && <PromptMasterGame />}
+
+        {/* ═══ GAME 11: IT 2048 ═══ */}
+        {activeGame === 'g2048' && <Game2048 />}
+
+        {/* ═══ GAME 12: PORT DETECTIVE ═══ */}
+        {activeGame === 'ports' && <PortDetectiveGame />}
       </main>
 
       <Footer />

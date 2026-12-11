@@ -100,6 +100,8 @@ interface AppState {
     cyberBest: number;
     hexBest: number;
     reflexBest: number;
+    best2048: number;
+    portBest: number;
   };
   updateGameRecord: (
     game:
@@ -113,7 +115,9 @@ interface AppState {
       | 'snakeBest'
       | 'cyberBest'
       | 'hexBest'
-      | 'reflexBest',
+      | 'reflexBest'
+      | 'best2048'
+      | 'portBest',
     value: number
   ) => void;
   dailyQuests: {
@@ -448,6 +452,8 @@ export const useAppStore = create<AppState>()(
         cyberBest: 0,
         hexBest: 0,
         reflexBest: 0,
+        best2048: 0,
+        portBest: 0,
       },
       updateGameRecord: (game, value) => {
         set((state) => {
