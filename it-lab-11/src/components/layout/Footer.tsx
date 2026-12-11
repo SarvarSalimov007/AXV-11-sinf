@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   Laptop, BookOpen, Code2, FolderGit2, LayoutDashboard,
-  Mail, MessageSquare, Github, Send, Sparkles, Heart, Award, Trophy, Terminal, Gamepad2, Keyboard
+  Mail, MessageSquare, Github, Send, Sparkles, Heart, Award, Trophy, Terminal, Gamepad2, Keyboard, Compass
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -12,6 +12,7 @@ const platformLinks = [
   { href: '/oyinlar', label: "IT Mini-O'yinlar", icon: Gamepad2 },
   { href: '/typing', label: 'IT Type (Monkeytype)', icon: Keyboard },
   { href: '/terminal', label: 'Linux & SQL Terminal', icon: Terminal },
+  { href: '/karyera', label: 'IT Karyera Testi', icon: Compass },
   { href: '/loyihalar', label: 'Amaliy Loyihalar', icon: FolderGit2 },
   { href: '/code-editor', label: 'Interaktiv Kod Muharriri', icon: Code2 },
   { href: '/dashboard', label: 'O\'quvchi Dashboardi', icon: LayoutDashboard },

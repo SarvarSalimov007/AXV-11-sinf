@@ -107,7 +107,7 @@ export default function DashboardPage() {
     user, progress, totalScore, badges, 
     getTotalProgress, getModuleProgress, setShowAuthModal,
     addBadge, schoolName, bookmarks, lessonNotes, examHistory,
-    streakCount, solvedChallenges, registeredUsers
+    streakCount, solvedChallenges, registeredUsers, dailyQuests, claimDailyQuestBonus
   } = useAppStore();
 
   const [mounted, setMounted] = useState(false);
@@ -363,6 +363,76 @@ export default function DashboardPage() {
             </div>
           </div>
         )}
+
+        {/* ── Kunlik Vazifalar (Daily Quests) ── */}
+        {mounted && (() => {
+          const today = new Date().toISOString().split('T')[0];
+          const isToday = dailyQuests.date === today;
+          const lDone = isToday && dailyQuests.lessonDone;
+          const cDone = isToday && dailyQuests.challengeDone;
+          const gDone = isToday && dailyQuests.gameDone;
+          const claimed = isToday && dailyQuests.bonusClaimed;
+          const allDone = lDone && cDone && gDone;
+
+          return (
+            <section className="mb-8 rounded-3xl p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Target className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    Bugungi Kunlik Vazifalar (+50 Bonus XP)
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    3 ta kichik vazifani bajaring va qo&apos;shimcha XP mukofotini oling!
+                  </p>
+                </div>
+
+                {allDone && !claimed ? (
+                  <button
+                    onClick={() => claimDailyQuestBonus()}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-black shadow-md animate-pulse cursor-pointer"
+                  >
+                    🎁 +50 XP Bonusni Olish
+                  </button>
+                ) : claimed ? (
+                  <span className="px-3.5 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                    ✓ Bugungi bonus olindi!
+                  </span>
+                ) : (
+                  <Link
+                    href="/karyera"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-bold border border-indigo-200 dark:border-indigo-800"
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    IT Karyera Testi
+                  </Link>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { label: '1 ta darsni yakunlash', done: lDone, href: '/darslar' },
+                  { label: '1 ta kod masalasi yechish', done: cDone, href: '/mashqlar' },
+                  { label: '1 ta mini-o\'yin o\'ynash', done: gDone, href: '/oyinlar' },
+                ].map((q) => (
+                  <Link
+                    key={q.label}
+                    href={q.href}
+                    className={cn(
+                      'p-3.5 rounded-2xl border flex items-center gap-3 text-xs font-bold transition-all',
+                      q.done
+                        ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+                        : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                    )}
+                  >
+                    <CheckCircle2 className={cn('w-4 h-4 shrink-0', q.done ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-700')} />
+                    <span>{q.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* ── 4 Stats Cards Grid ── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
+import { ItMentorWidget } from '@/components/ui/ItMentorWidget';
 
 export const metadata: Metadata = {
   title: 'IT LAB 11 — Interaktiv Dasturlash va IT Ta\'lim Platformasi',
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <ThemeProvider>
           {children}
+          <ItMentorWidget />
         </ThemeProvider>
       </body>
     </html>

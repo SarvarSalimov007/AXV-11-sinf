@@ -116,6 +116,14 @@ interface AppState {
       | 'reflexBest',
     value: number
   ) => void;
+  dailyQuests: {
+    date: string;
+    lessonDone: boolean;
+    challengeDone: boolean;
+    gameDone: boolean;
+    bonusClaimed: boolean;
+  };
+  claimDailyQuestBonus: () => boolean;
   activeLessonId: string | null;
   setActiveLessonId: (id: string | null) => void;
   showAuthModal: boolean;
@@ -303,6 +311,13 @@ export const useAppStore = create<AppState>()(
         });
         if (completed) {
           get().recordDailyActivity();
+          const today = new Date().toISOString().split('T')[0];
+          set((state) => {
+            const q = state.dailyQuests.date === today
+              ? state.dailyQuests
+              : { date: today, lessonDone: false, challengeDone: false, gameDone: false, bonusClaimed: false };
+            return { dailyQuests: { ...q, lessonDone: true } };
+          });
         }
       },
 
@@ -411,6 +426,13 @@ export const useAppStore = create<AppState>()(
           });
         }
         get().recordDailyActivity();
+        const today = new Date().toISOString().split('T')[0];
+        set((state) => {
+          const q = state.dailyQuests.date === today
+            ? state.dailyQuests
+            : { date: today, lessonDone: false, challengeDone: false, gameDone: false, bonusClaimed: false };
+          return { dailyQuests: { ...q, challengeDone: true } };
+        });
       },
 
       // Mini-game Records
@@ -441,6 +463,34 @@ export const useAppStore = create<AppState>()(
           return { gameRecords: updated };
         });
         get().recordDailyActivity();
+        const today = new Date().toISOString().split('T')[0];
+        set((state) => {
+          const q = state.dailyQuests.date === today
+            ? state.dailyQuests
+            : { date: today, lessonDone: false, challengeDone: false, gameDone: false, bonusClaimed: false };
+          return { dailyQuests: { ...q, gameDone: true } };
+        });
+      },
+
+      // Daily Quests
+      dailyQuests: {
+        date: '',
+        lessonDone: false,
+        challengeDone: false,
+        gameDone: false,
+        bonusClaimed: false,
+      },
+      claimDailyQuestBonus: () => {
+        const today = new Date().toISOString().split('T')[0];
+        const q = get().dailyQuests;
+        if (q.date === today && q.lessonDone && q.challengeDone && q.gameDone && !q.bonusClaimed) {
+          set((state) => ({
+            totalScore: state.totalScore + 50,
+            dailyQuests: { ...q, bonusClaimed: true },
+          }));
+          return true;
+        }
+        return false;
       },
 
       // Active lesson
