@@ -37,6 +37,18 @@ Platforma Vercel bulutli serverlariga to‘liq joylashtirilgan va jonli ishlamoq
   - Barcha darslar, sahifalar va Git/Docker/SQL/Linux/Kiberxavfsizlik buyruqlarini istalgan sahifadan bir tugma bilan izlash va nusxalash.
 - **📝 Xatcho‘plar va Shaxsiy Konspektlar**:
   - Har bir darsni saqlab qo‘yish, shaxsiy konspekt yozish va darsdagi kod namunalarini bir tugma bilan **Kod Muharririda sinash**.
+- **⚔️ Avtomatik Tekshiriladigan Kod Masalalari (`/mashqlar`)**:
+  - 10 ta real JavaScript/Algoritm/Kiberxavfsizlik masalasi, Monaco muharriri va brauzerda avtomatik test runner.
+- **🎮 10 ta IT Mini-O‘yin (`/oyinlar`) & ⌨️ IT Type Monkeytype (`/typing`)**:
+  - *Code Typer*, *Binary Decoder*, *Bug Hunter*, *IT Juftliklar*, *IT Snake*, *Kiber-Hujumdan Himoya*, *Hex Color Hunter*, *Tezkor Mantiq*, *IT Wordle*, *Prompt Ustasi* va *15s/30s/60s Monkeytype* arenasi (+ Sound FX ovozli effektlar).
+- **🛠️ Linux & SQL Terminal Simulyatori (`/terminal`)**:
+  - Bash/Git/Docker buyruqlari (`ls`, `mkdir`, `git status`, `docker ps`) va real jadval natijali SQL konsoli hamda amaliy missiyalar.
+- **🧭 IT Karyera Testi (`/karyera`) & 🤖 Suzib yuruvchi IT Mentor**:
+  - 11-sinf bitiruvchilari uchun mos IT yo‘nalishini aniqlovchi test va har bir sahifada 24/7 aqlli yordamchi.
+- **📄 Sertifikat PNG Yuklash & Haqiqiylikni Tekshirish (`/sertifikat`, `/sertifikat/verify`)**:
+  - HTML5 Canvas orqali yuqori sifatli PNG rasm sifatida yuklab olish va maxsus ID orqali tasdiqlash.
+- **📱 PWA & 🔥 Kunlik Streak / Vazifalar / Leaderboard**:
+  - Kunlik vazifalar (`+50 Bonus XP`), ketma-ket kunlar (Streak), sinf reytingi va ilova sifatida o‘rnatish imkoniyati.
 - **Interaktiv Kod Muharriri (Monaco Editor)**: Sayt ichida to‘liq ishlaydigan VS Code Monaco muharriri, HTML/CSS/JS jonli Preview sandboxi va o‘rnatilgan JavaScript terminali (`console.log`, xatolar va buyruqlar).
 - **Gamifikatsiyalangan O‘quvchi Kabineti**:
   - Dasturchi darajalari (Junior -> Junior+ -> Middle -> Senior).
